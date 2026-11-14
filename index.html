@@ -1,39 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <script>
-    /* Set .js before paint so motion has a hidden start (no flash).
-       Failsafe: if main.js never initializes, reveal everything. */
-    document.documentElement.classList.add('js');
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        if (window.__siteInit) return;
-        var h = document.querySelector('.hero'); if (h) h.classList.add('loaded');
-        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
-      }, 1000);
-    });
-  </script>
-  <title>Vitalii Sanakulov · Analyst</title>
-  <meta name="description" content="Vitalii Sanakulov. Analyst. Notes on data and the twenty percent that drives eighty percent of the result. Projects and links." />
+  <title>Виталий Санакулов · Аналитик-разработчик</title>
+  <meta name="description" content="Виталий Санакулов, аналитик-разработчик в Яндексе и автор 80 / 20. Личный опыт о том, как сделать повседневную жизнь проще." />
   <meta name="theme-color" content="#09090b" />
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://sanakulov.github.io/" />
 
   <!-- Sharing (Telegram / social previews) -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Vitalii Sanakulov" />
-  <meta property="og:title" content="Vitalii Sanakulov · Analyst" />
-  <meta property="og:description" content="Analyst. Notes on data and the vital twenty percent. Projects and links." />
+  <meta property="og:site_name" content="Виталий Санакулов" />
+  <meta property="og:title" content="Виталий Санакулов · Аналитик-разработчик" />
+  <meta property="og:description" content="Виталий Санакулов, аналитик-разработчик в Яндексе и автор 80 / 20. Личный опыт о том, как сделать повседневную жизнь проще." />
   <meta property="og:url" content="https://sanakulov.github.io/" />
-  <meta property="og:image" content="https://sanakulov.github.io/assets/og.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vitalii Sanakulov · Analyst" />
-  <meta name="twitter:description" content="Analyst. Notes on data and the vital twenty percent." />
-  <meta name="twitter:image" content="https://sanakulov.github.io/assets/og.png" />
+  <meta property="og:image" content="https://sanakulov.github.io/assets/80-20-percent-on-black.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Виталий Санакулов · Аналитик-разработчик" />
+  <meta name="twitter:description" content="Аналитик-разработчик в Яндексе и автор 80 / 20." />
+  <meta name="twitter:image" content="https://sanakulov.github.io/assets/80-20-percent-on-black.png" />
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/assets/photo.jpg" as="image" />
@@ -41,18 +29,18 @@
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip" href="#main" data-i18n="skip">К содержанию</a>
 
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Vitalii Sanakulov, home">
-        <b data-i18n="brand">Vitalii Sanakulov</b>
+      <a class="brand" href="/" aria-label="Виталий Санакулов, главная">
+        <b data-i18n="brand">Виталий Санакулов</b>
       </a>
       <div class="topbar__actions">
-        <div class="lang" role="group" aria-label="Language">
-          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+        <div class="lang" role="group" aria-label="Язык / Language">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
           <span class="lang__sep" aria-hidden="true">/</span>
-          <button type="button" class="lang__btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang__btn" data-lang="ru" aria-pressed="true">RU</button>
         </div>
         <a class="tg" href="https://t.me/vitaliy_xcvi" target="_blank" rel="noopener" aria-label="Telegram">
           <svg class="tg__icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false">
@@ -66,77 +54,83 @@
       <!-- HERO -->
       <section class="hero" aria-labelledby="name">
         <figure class="hero__portrait">
-          <img src="/assets/photo.jpg" alt="Portrait of Vitalii Sanakulov" width="1080" height="1080" fetchpriority="high" decoding="async" />
+          <img src="/assets/photo.jpg" alt="Портрет Виталия Санакулова" width="1080" height="1080" fetchpriority="high" decoding="async" />
         </figure>
-        <p class="hero__eyebrow mono" data-i18n="eyebrow">Analytics<span class="sep">/</span>80 · 20</p>
-        <h1 class="hero__title" id="name" data-i18n="heroTitle">Vitalii<br>Sanakulov</h1>
-        <p class="hero__lead" data-i18n="heroLead">
-          Analyst. I work with data and write about the twenty percent
-          that drives eighty percent of the result.
-        </p>
-        <a class="hero__cta" href="#projects-contacts">
-          <span data-i18n="cta">Get in touch</span>
-          <span class="arrow" aria-hidden="true">↓</span>
-        </a>
-      </section>
-
-      <!-- ABOUT -->
-      <section class="section" id="about" aria-labelledby="about-t">
-        <div class="section__head">
-          <h2 class="section__title" id="about-t" data-i18n="aboutTitle">About</h2>
-        </div>
-        <div class="prose reveal">
-          <p data-i18n="aboutP1">
-            I care about the <strong>signal, not the noise</strong>: the few
-            questions worth answering and the fewer numbers worth acting on.
-            Most of my work is turning data into decisions.
-          </p>
-          <p data-i18n="aboutP2">
-            I post short notes on analytics in my channel <strong>80 / 20</strong>.
-            This page collects my projects and the best ways to reach me.
-          </p>
+        <div class="hero__copy">
+          <h1 class="hero__title" id="name" data-i18n="heroTitle">Виталий<br>Санакулов</h1>
+          <p class="hero__lead" data-i18n="heroLead">Аналитик-разработчик в Яндексе. Работаю с данными, процессами и автоматизацией на базе LLM. Пишу о 20% действий, которые дают 80% результата.</p>
         </div>
       </section>
 
-      <!-- PROJECTS AND CONTACTS -->
-      <section class="section" id="projects-contacts" aria-labelledby="pc-t">
-        <div class="section__head">
-          <h2 class="section__title" id="pc-t" data-i18n="pcTitle">Projects and contacts</h2>
+      <section class="project" id="8020" aria-labelledby="project-title">
+        <div class="project__intro">
+          <h2 id="project-title">80 / 20</h2>
+          <p class="project__lead" data-i18n="projectLead">Небольшие изменения, которые делают жизнь проще.</p>
         </div>
-        <div class="rows">
-          <a class="row reveal" href="https://t.me/eighty_for_twenty" target="_blank" rel="noopener">
-            <span class="row__main">
-              <span class="row__title">80 / 20</span>
-              <span class="row__meta" data-i18n="workChanMeta">Analytics notes · Telegram channel</span>
-            </span>
-            <span class="row__addr">t.me/eighty_for_twenty <span class="arrow" aria-hidden="true">↗</span></span>
+
+        <div class="project__identity">
+          <img class="project__art" src="/assets/80-20-percent-on-black.png" alt="" width="1024" height="1024" decoding="async" />
+          <a class="project__channel" href="https://t.me/eighty_for_twenty" target="_blank" rel="noopener">
+            <span data-i18n="projectLink">80 / 20 в Telegram</span>
+            <span class="project__channel-arrow" aria-hidden="true">↗</span>
           </a>
-          <!-- TODO(content): replace the placeholder row below with real projects. See AI/brief.md. -->
-          <div class="row is-soon reveal" aria-disabled="true">
-            <span class="row__main">
-              <span class="row__title" data-i18n="soonTitle">More projects</span>
-              <span class="row__meta" data-i18n="soonMeta">In progress</span>
-            </span>
-            <span class="row__addr" data-i18n="soonAddr">soon</span>
+        </div>
+
+        <div class="project__reading">
+          <h3 class="project__reading-title" data-i18n="projectStart">С чего начать</h3>
+          <div class="project__posts" lang="ru">
+            <article class="post" aria-labelledby="post-notifications">
+              <div class="post__body">
+                <h4 id="post-notifications">Уведомления</h4>
+                <p>Подумайте минуту — какие уведомления в телефоне действительно были нужны сегодня?</p>
+                <a class="post__link" role="link" aria-disabled="true" aria-describedby="post-notifications">
+                  Скоро в Telegram <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="post" aria-labelledby="post-ticktick">
+              <div class="post__body">
+                <h4 id="post-ticktick">TickTick</h4>
+                <p>Я разделяю входящие мысли на задачи и заметки. Для задач я использую TickTick.</p>
+                <a class="post__link" role="link" aria-disabled="true" aria-describedby="post-ticktick">
+                  Скоро в Telegram <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+            <article class="post" aria-labelledby="post-notes">
+              <div class="post__body">
+                <h4 id="post-notes">Как выбрать приложение для заметок</h4>
+                <p>Приложение для заметок можно не выбирать. Пользуйтесь стандартным и меняйте..</p>
+                <a class="post__link" role="link" aria-disabled="true" aria-describedby="post-notes">
+                  Скоро в Telegram <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
           </div>
-          <a class="row reveal" href="https://t.me/vitaliy_xcvi" target="_blank" rel="noopener">
+        </div>
+      </section>
+
+      <section class="section" id="projects-contacts" aria-labelledby="pc-t">
+        <h2 class="section__title" id="pc-t" data-i18n="pcTitle">Контакты</h2>
+        <div class="rows">
+          <a class="row" href="https://t.me/vitaliy_xcvi" target="_blank" rel="noopener">
             <span class="row__main">
               <span class="row__title">Telegram</span>
-              <span class="row__meta" data-i18n="tgMeta">Direct messages</span>
+              <span class="row__meta" data-i18n="tgMeta">Личные сообщения</span>
             </span>
             <span class="row__addr">@vitaliy_xcvi <span class="arrow" aria-hidden="true">↗</span></span>
           </a>
-          <a class="row reveal" href="https://www.linkedin.com/in/sanakulovv/" target="_blank" rel="noopener">
+          <a class="row" href="https://www.linkedin.com/in/sanakulovv/" target="_blank" rel="noopener">
             <span class="row__main">
               <span class="row__title">LinkedIn</span>
-              <span class="row__meta" data-i18n="liMeta">Work history</span>
+              <span class="row__meta" data-i18n="liMeta">Опыт работы</span>
             </span>
             <span class="row__addr">in/sanakulovv <span class="arrow" aria-hidden="true">↗</span></span>
           </a>
-          <a class="row reveal" href="mailto:vitaly.sanakulov@gmail.com">
+          <a class="row" href="mailto:vitaly.sanakulov@gmail.com">
             <span class="row__main">
-              <span class="row__title" data-i18n="emailTitle">Email</span>
-              <span class="row__meta" data-i18n="emailMeta">For anything longer</span>
+              <span class="row__title" data-i18n="emailTitle">Почта</span>
+              <span class="row__meta" data-i18n="emailMeta">Для писем подлиннее</span>
             </span>
             <span class="row__addr">vitaly.sanakulov@gmail.com <span class="arrow" aria-hidden="true">↗</span></span>
           </a>
@@ -145,7 +139,7 @@
     </main>
 
     <footer class="foot">
-      <span>© <span data-year>2026</span> <span data-i18n="footName">Vitalii Sanakulov</span></span>
+      <span>© <span data-year>2026</span> <span data-i18n="footName">Виталий Санакулов</span></span>
     </footer>
   </div>
 
