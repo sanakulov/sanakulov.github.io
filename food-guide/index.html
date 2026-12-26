@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Что поесть? · Домашнее меню на двоих</title>
+<style>
+:root{--ink:#19392f;--sub:#506259;--leaf:#17573f;--rust:#b84621;--cream:#f8f6ee;--line:#d7dbcd;--paper:#fffefa;--muted:#e8ecdf;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}button{border:0;background:none;padding:0;text-align:inherit}button,input,select,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d48740;outline-offset:3px}
+a{color:var(--leaf);text-underline-offset:.2em}
+h1,h2,h3,p{margin:0} [hidden]{display:none!important}
+#app{max-width:1220px;margin:auto;padding:30px 34px 50px}
+.mast,.hero,.tools,.pick,.tagline,.rowTop,.meta,.metric,.sectionHead,.legend,.foot,.controls,.modalHead,.part,.subhead{display:flex;align-items:center;gap:12px}
+.mast,.hero,.rowTop,.sectionHead,.foot,.modalHead,.subhead{justify-content:space-between}
+.mast{border-top:4px solid var(--ink);padding:14px 0 0}
+.kicker,.caps,.no,.groupName,.printK{font:700 11px/1.3 Arial,sans-serif;letter-spacing:1.55px;text-transform:uppercase}
+.kicker{display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:11px;height:11px;border-radius:50%;background:var(--rust)}
+.outline,.mode,.opt,select,.find{border:1px solid #c5cfc4;border-radius:22px;line-height:1.2;font-size:14px;font-weight:550;padding:10px 15px}
+.outline:hover,.mode:hover,.opt:hover{background:#e8ebdd}
+.hero{align-items:flex-end;margin:19px 0 25px;flex-wrap:wrap}
+h1{font:normal clamp(48px,6.6vw,88px)/1 var(--serif);letter-spacing:-.063em}
+h1 em{color:var(--rust);font-weight:normal}
+.intro{font-size:15px;max-width:360px;color:var(--sub);padding-bottom:4px}
+.tools,.pick,.legend,.controls{flex-wrap:wrap}
+.tools{border-bottom:1px solid var(--line);padding-bottom:16px;gap:8px}
+.mode{border-color:transparent;font-size:16px;padding:10px 18px;font-weight:600}
+.mode[aria-pressed=true],.opt[aria-pressed=true],.portion[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.find{margin-left:auto;background:var(--paper);font-weight:400;padding:12px 17px;width:min(295px,100%);min-width:0}
+.pick{padding:14px 0;gap:8px}
+.opt,select{font-size:13px;font-weight:500;padding:8px 13px}
+select{background:transparent;max-width:100%}
+#count{margin-left:auto;font-size:13px;color:var(--sub)}
+.reset{text-decoration:underline;text-underline-offset:3px;color:var(--rust);font-size:13px}
+.legend{padding:12px 16px;gap:10px 20px;background:#eeefe6;border-radius:8px;font-size:13px}
+.legend .explain{margin-left:auto}
+.explain{text-decoration:underline;text-underline-offset:3px;font-size:13px}
+.sectionHead{justify-content:flex-start;gap:13px;margin:32px 0 13px}
+.sectionHead:after{content:"";background:#b3bfae;height:1px;flex:1}
+.sectionHead h2{font:normal 34px/1.2 var(--serif);letter-spacing:-1px}
+.sectionHead small{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dish,.blank{background:var(--paper);border:1px solid #d8dece;border-radius:12px;min-width:0}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) 100px;align-items:center;gap:12px;padding:18px 16px 15px 20px;transition:border-color .15s,box-shadow .15s}
+.dish:hover{border-color:#79967a;box-shadow:0 3px 14px #172f1b0c}
+.dish:hover h3{color:var(--rust)}
+.words{min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.rowTop{gap:7px;flex-wrap:wrap}
+.no{font-size:11px;letter-spacing:.7px;color:var(--sub)}
+.tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.meal{font-size:12px;font-weight:600;line-height:1.25;color:var(--sub)}
+.meter{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:650;color:var(--mark)}
+.meter i{display:flex;gap:2px}.meter b{display:block;width:8px;height:6px;border-radius:1px;background:var(--mark)}
+.meter b.off{background:transparent;border:1px solid var(--mark);opacity:.48}
+.s3{--mark:#196546}.s2{--mark:#8b580b}.s1{--mark:#b73e24}
+.dish h3{font:700 20px/1.16 var(--serif);letter-spacing:-.45px;margin:10px 0 5px}
+.desc{font-size:14px;color:#42594e;line-height:1.4;margin-bottom:12px}
+.meta{gap:5px 10px;flex-wrap:wrap;margin-top:auto;font-size:12px;color:var(--sub);line-height:1.35}
+.meta strong{font-weight:650;color:var(--ink)}
+.tag{font-size:11px;color:#375945;font-weight:600;line-height:1.3}
+.tag:before{content:"· ";color:#728b68}
+.qr{text-align:center;align-self:center}
+.qr img,.bigqr{display:block;image-rendering:pixelated;background:white;max-width:100%;aspect-ratio:1}
+.qr img{width:100px;margin:auto}
+.qr small{font-size:10px;letter-spacing:.35px;color:#59655f;display:block;margin-top:3px}
+.blank{padding:18px 20px;border:1px dashed #9aaa96;background:transparent;min-height:110px}
+.blank .line{display:block;border-bottom:1px solid #c9d2c2;margin:16px 0}
+.blank p{font-size:13px;color:var(--sub)}
+.foot{border-top:2px solid var(--ink);margin-top:30px;padding:16px 0;align-items:flex-start;color:var(--sub);font-size:13px;flex-wrap:wrap}
+.empty{padding:48px 0;text-align:center}
+.empty .reset{margin-top:10px}
+#layout{display:none}
+dialog{background:var(--paper);border:0;padding:0;color:var(--ink);width:min(750px,calc(100vw - 24px));max-height:92dvh;border-radius:16px;box-shadow:0 28px 80px #102e2450}
+dialog::backdrop{background:#122d26a6}body:has(dialog[open]){overflow:hidden}
+.modalHead{background:var(--paper);padding:14px 26px;position:sticky;top:0;border-bottom:1px solid var(--line);z-index:2}
+.close{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;font:26px/1 Arial;background:var(--muted)}
+#detail{padding:22px 28px 30px}
+#detail h2{font:normal 38px/1.1 var(--serif);letter-spacing:-1px;margin:0 0 12px}
+#detail h3{font:700 20px/1.25 var(--serif);margin:18px 0 8px}
+#detail p,#detail li{font-size:15px;line-height:1.5}
+#detail p+p,#detail li+li{margin-top:7px}
+#detail .meta{font-size:14px;gap:7px 14px;margin-bottom:18px}
+.note{padding:14px 16px;border-radius:9px;background:#eef0e5;margin:12px 0}
+.note .meter{margin-bottom:5px;font-size:14px}
+.nutri{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:14px 0 4px;font-size:14px}
+.nutri div{padding-top:6px;border-top:1px solid var(--line)}
+.nutri small{display:block;font-weight:650;font-size:12px;color:var(--sub)}
+.subhead{flex-wrap:wrap;margin-top:18px}
+#detail .subhead h3{margin:0}.part{gap:4px;font-size:13px}
+.portion{width:31px;height:31px;text-align:center;border:1px solid #b9c9b8;border-radius:50%}
+.ingredients{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin:14px 0}
+#detail .ingredients li{margin:0;padding-left:13px;position:relative}
+.ingredients li:before{content:"";width:5px;height:5px;border-radius:100%;background:var(--rust);position:absolute;left:0;top:.62em}
+ol{padding-left:22px;margin-top:7px}
+li::marker{font-weight:700;color:var(--rust)}
+#detail .help,.help{font-size:13px;color:var(--sub)}
+.source{display:grid;grid-template-columns:158px 1fr;align-items:center;gap:18px;border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.bigqr{width:158px}
+.source a{display:inline-block;font-weight:650;margin-bottom:5px}
+#detail .source p{font-size:13px;color:var(--sub)}
+#detail .source h3{margin-top:0;font-size:17px}
+@media(max-width:980px){
+ #app{padding:22px}.grid{gap:10px}.dish{padding:15px 12px 14px 15px;grid-template-columns:minmax(0,1fr) 80px;gap:6px}
+ .dish h3{font-size:19px}.mode{padding:10px 12px}.find{width:220px}.intro{max-width:310px;font-size:14px}
+}
+@media(max-width:780px){
+ #app{padding:18px 15px}.grid{grid-template-columns:1fr}
+ .hero{margin:22px 0 18px;gap:12px}.intro{max-width:100%}
+ .tools{gap:6px}.mode{font-size:14px;padding:9px 11px}
+ .find{width:100%;margin-top:6px;font-size:16px}
+ .kicker{font-size:10px;letter-spacing:1.2px;gap:6px}.kicker:before{width:8px;height:8px}
+ .outline{font-size:12px;padding:9px 12px}.legend{gap:8px 11px;padding:12px}.legend .explain{margin-left:0}
+ .dish{grid-template-columns:minmax(0,1fr) 90px;gap:10px}.sectionHead{margin:21px 0 10px}.sectionHead h2{font-size:29px}
+ .pick{gap:6px}.opt,select{font-size:12px;padding:8px 10px}.meta{gap:4px 8px}.meter{font-size:11px}
+ #detail{padding:18px}#detail h2{font-size:30px}.modalHead{padding:9px 18px}
+ .ingredients{grid-template-columns:1fr}.source{grid-template-columns:126px 1fr;gap:9px}
+}
+@media(max-width:440px){
+ .dish{grid-template-columns:minmax(0,1fr) 74px;padding:14px 10px 13px 13px}
+ .rowTop{justify-content:flex-start}.desc{font-size:13px}.mode{padding:9px 10px}
+ .source{grid-template-columns:1fr}.qr small{font-size:9px}
+}
+@page{size:A4 portrait;margin:0}
+#layout{font-family:Arial,sans-serif;color:#142e23}
+.sheet{width:210mm;height:296.6mm;background:white;padding:8mm 8mm 7mm;break-after:page;display:flex;flex-direction:column;overflow:visible}
+.sheet:last-child{break-after:auto}
+.printHead,.printFoot,.printHead div,.printLeg,.printHead span{display:flex;align-items:center;justify-content:space-between;gap:2mm}
+.printHead{height:13mm;border-top:1mm solid var(--ink);border-bottom:.25mm solid var(--ink)}
+.printHead strong{font:normal 20pt/1 var(--serif);letter-spacing:-.8pt}
+.printHead em{color:var(--rust)}.printHead span{font-size:8pt}
+.printHead b{font-size:10pt}.printK{font-size:7.3pt;letter-spacing:1pt}
+.printGrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(10,25.3mm);column-gap:5mm;position:relative}
+.printGrid:after{position:absolute;content:"";border-left:.25mm solid #c6cec3;left:50%;top:0;bottom:0}
+.sheet .dish,.sheet .blank{border:0;border-bottom:.22mm solid #c3ccbd;border-radius:0;background:white;box-shadow:none;padding:.25mm 0;min-height:0}
+.sheet .dish{grid-template-columns:minmax(0,1fr) 24mm;gap:1mm}
+.sheet .words{align-self:center}
+.sheet .rowTop{flex-wrap:nowrap;gap:.45mm;justify-content:space-between}
+.sheet .tags{gap:1.25mm;flex-wrap:nowrap}
+.sheet .no,.sheet .meal{font:700 7.3pt/1.14 Arial,sans-serif;letter-spacing:0}
+.sheet .no{color:var(--rust)}.sheet .meal{color:var(--ink)}
+.sheet .meter{font:600 7.1pt/1.14 Arial,sans-serif;gap:.8mm}
+.sheet .meter i{gap:.4mm}.sheet .meter b{width:1.65mm;height:1.5mm;border:.25mm solid var(--mark)}
+.sheet .meter b.off{background:white}
+.sheet h3{font:700 10.1pt/1.08 var(--serif);margin:.8mm 0 .55mm;letter-spacing:-.25pt}
+.sheet .desc{font:8.5pt/1.15 Arial,sans-serif;margin:0 0 .75mm;color:#27372e}
+.sheet .meta{font:7.5pt/1.12 Arial,sans-serif;color:#2d4134;gap:1.1mm}
+.sheet .tag{font:700 6.9pt/1.12 Arial,sans-serif}.sheet .qr img{width:23.5mm}.sheet .qr.web img{width:21mm}.sheet .qr.web small{display:block;font:6.5pt/1 Arial,sans-serif;margin:0}.sheet .qr small{display:none}
+.sheet .blank{padding:1.5mm 0;display:grid;grid-template-columns:auto 23mm;gap:2mm;align-items:center}
+.sheet .blank .line{margin:4mm 0 2mm}.sheet .blank p{font:8pt/1.2 Arial,sans-serif}
+.qrspace{width:21mm;height:21mm;display:grid;place-content:center;color:#5a645c;border:.25mm dashed #99a696;font:8pt Arial}
+.printFoot{flex:1;align-items:stretch;flex-direction:column;font-size:7.6pt;gap:0;justify-content:space-evenly}
+.printLeg{justify-content:flex-start;gap:3mm}.printFoot p{line-height:1.2}
+@media screen{
+ body.spread{background:#dde1d7}
+ .spread #app{display:none}
+ .spread #layout{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding:8px 10px 24px}
+ .sheet{box-shadow:0 4px 20px #0001}
+ #back{display:none}
+ .spread #back{display:flex;align-items:center;justify-content:center;padding:14px;gap:16px;font-size:14px}
+ #back button{background:var(--ink);color:#fff;border-radius:22px;padding:10px 16px}
+}
+@media print{
+ html,body{background:white!important;margin:0;padding:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .sheet{zoom:1!important} #app,#back,dialog{display:none!important}
+ #layout{display:block!important}
+ body:has(dialog[open]){overflow:visible}
+}
+</style>
+</head>
+<body>
+<noscript>Для показа меню откройте файл в браузере с включённым JavaScript. Интернет для домашних рецептов не нужен.</noscript>
+<main id="app">
+<header>
+<div class="mast"><div class="kicker">Домашнее меню · На двоих</div><button id="sheets" class="outline">Два листа А4</button></div>
+<div class="hero"><h1>Что <em>поесть?</em></h1><p class="intro">Выберите блюдо, чтобы посмотреть рецепт и&nbsp;изменить число порций. QR-код пригодится на&nbsp;распечатке.</p></div>
+</header>
+<nav class="tools" aria-label="Приём пищи">
+<button class="mode" data-meal="" aria-pressed="true">Все блюда</button>
+<button class="mode" data-meal="З" aria-pressed="false">Завтрак</button>
+<button class="mode" data-meal="О" aria-pressed="false">Обед</button>
+<button class="mode" data-meal="У" aria-pressed="false">Ужин</button>
+<button class="mode" data-meal="Д" aria-pressed="false">Десерт</button>
+<input class="find" type="search" id="search" placeholder="Блюдо или ингредиент" aria-label="Поиск по названию и продуктам">
+</nav>
+<div class="pick">
+<button class="opt" data-key="fast" aria-pressed="false">До 15 мин работы</button>
+<button class="opt" data-key="batch" aria-pressed="false">На 2–3 дня</button>
+<button class="opt" data-key="steam" aria-pressed="false">На пару</button>
+<button class="opt" data-key="home" aria-pressed="false">Из группы</button>
+<button class="opt" data-key="mine" aria-pressed="false">Мои рецепты</button>
+<select aria-label="Индикатор полезности" id="rating"><option value="">Все оценки</option><option value="3">Баланс</option><option value="2">Дополнить</option><option value="1">Иногда</option></select>
+<button class="reset" hidden>Сбросить</button>
+<span id="count" role="status"></span>
+</div>
+<aside class="legend"><strong>Полезность</strong><span id="keys" class="controls"></span><button class="explain" id="about">Как читать индикатор?</button></aside>
+<div id="list"></div>
+<footer class="foot"><span>Первым указан основной приём пищи. Время включает подготовку и указано для исходного количества продуктов.</span><button class="explain" id="guide">Порции, хранение и источники</button></footer>
+</main>
+<div id="back"><button id="return">← К рецептам</button><span>Полное меню · А4</span></div>
+<div id="layout" aria-label="Полная памятка на двух листах А4"></div>
+<dialog id="modal" aria-labelledby="modalName"><div class="modalHead"><span id="overline" class="kicker"></span><button class="close" aria-label="Закрыть" autofocus>×</button></div><div id="detail"></div></dialog>
+<!-- По умолчанию две порции, base — оценка выхода по исходному рецепту. З, О, У, Д — приёмы пищи и десерт.
+     active и time — минуты работы и полное время. score — от 1 до 3.
+     При изменении qr синхронно обновить изображение в qr-images. -->
+<script type="application/json" id="recipes">
+[
+  {
+    "id": 1,
+    "name": "Сэндвич с тунцом",
+    "meal": "ЗО",
+    "active": 10,
+    "time": 12,
+    "batch": 0,
+    "score": 2,
+    "desc": "Горячий тост со шпинатом, горчицей и тягучим сыром.",
+    "why": "Тунец даёт белок, но в начинке мало овощей и уже есть соль. Положите рядом дольки помидора.",
+    "macros": "тунец, сыр|сыр, масло|хлеб|шпинат, хлеб",
+    "ingredients": "120 г хлеба;160 г тунца без жидкости;50 г шпината;60 г сыра;2 ст. л. йогурта;1 ст. л. творожного сыра;1 ч. л. горчицы;5 г сливочного масла;Зелёный лук, сухой чеснок",
+    "steps": "Прогрейте шпинат до мягкости. Разомните тунца с йогуртом, горчицей, луком и чесноком.|Намажьте хлеб творожным сыром. Добавьте шпинат, тунца и ломтики сыра. Закройте второй половиной хлеба.|Подрумяньте на масле под крышкой по 2–3 минуты с каждой стороны.",
+    "qr": "На 2 сэндвича: 160 г тунца, 2 ложки йогурта, горчица. На 4 тоста выложить шпинат, начинку и 60 г сыра. Сложить, жарить по 2 мин."
+  },
+  {
+    "id": 2,
+    "name": "Брускетта с томатами",
+    "meal": "ЗО",
+    "active": 10,
+    "time": 15,
+    "batch": 0,
+    "score": 2,
+    "desc": "Хрустящий хлеб, базилик, сочные томаты и моцарелла.",
+    "why": "В хлебе есть углеводы, в томатах — клетчатка. Для более сытного завтрака добавьте по яйцу.",
+    "macros": "моцарелла|масло, сыр|хлеб|томаты, хлеб",
+    "ingredients": "4 ломтика хлеба;250 г томатов;80 г моцареллы;1 зубчик чеснока;2 ч. л. оливкового масла;Базилик, чёрный перец",
+    "steps": "Подсушите хлеб на сухой сковороде и натрите чесноком.|Нарежьте томаты, смешайте с базиликом, перцем и маслом. Выложите на тосты с моцареллой перед подачей. Сыр — наше дополнение к рецепту из группы.",
+    "qr": "https://lifehacker.ru/recipe/brusketta-s-pomidorami-i-bazilikom/"
+  },
+  {
+    "id": 3,
+    "name": "Омлет с овощами и сыром",
+    "meal": "ЗУ",
+    "active": 10,
+    "time": 15,
+    "batch": 0,
+    "score": 3,
+    "desc": "Мягкий омлет со сладким перцем, помидорами и зеленью.",
+    "why": "Яйца дают белок, перец и томаты добавляют объём и клетчатку. Если впереди длинное утро, подайте с зерновым хлебом.",
+    "macros": "яйца, сыр|желтки, сыр|овощи, молоко|перец, томаты",
+    "ingredients": "4 яйца;60 мл молока;150 г томатов;120 г сладкого перца;40 г сыра;1 ч. л. масла;Зелень",
+    "steps": "Нарежьте овощи и прогрейте на масле 3–4 минуты, пока не уйдёт лишний сок.|Размешайте яйца с молоком, влейте к овощам и посыпьте сыром. Готовьте под крышкой на слабом огне до полного схватывания. Добавьте зелень.",
+    "qr": "На 2: 1 перец и 1 томат прогреть 4 мин. Влить 4 яйца с 60 мл молока, добавить 40 г сыра. Под крышкой до готовности яиц."
+  },
+  {
+    "id": 4,
+    "name": "Овсянка на молоке",
+    "meal": "З",
+    "active": 5,
+    "time": 15,
+    "batch": 0,
+    "score": 3,
+    "desc": "Горячая каша с бананом, корицей и грецкими орехами.",
+    "why": "Хлопья дают клетчатку, молоко — белок, орехи — ненасыщенные жиры. Сладости спелого банана обычно достаточно.",
+    "macros": "молоко, овёс|орехи|хлопья, банан|овёс, банан",
+    "ingredients": "100 г овсяных хлопьев;450 мл молока;1 банан;25 г грецких орехов;Корица, щепотка соли",
+    "steps": "Всыпьте обычные хлопья в горячее молоко со щепоткой соли. Варите на слабом огне по инструкции на пачке, помешивая.|Дайте постоять под крышкой 2 минуты. Добавьте кружочки банана, орехи и корицу.",
+    "qr": "https://food.ru/recipes/119589-ovsianaia-kasha-na-moloke-s-bananom-1645698370"
+  },
+  {
+    "id": 5,
+    "name": "Творог с ягодами",
+    "meal": "З",
+    "active": 5,
+    "time": 5,
+    "batch": 0,
+    "score": 3,
+    "desc": "Творожный крем с бананом, малиной и хрустящими орехами.",
+    "why": "Творог даёт белок, ягоды и банан — клетчатку. Часть ягод оставьте целыми ради текстуры.",
+    "macros": "творог, йогурт|орехи|банан, ягоды|ягоды, орехи",
+    "ingredients": "300 г творога;1 банан;150 г малины или других ягод;80 г натурального йогурта;20 г орехов",
+    "steps": "Нарежьте бананы кружочками. Половину кружочков разомните с творогом и йогуртом или взбейте в блендере.|Разложите по мискам. Добавьте ягоды, оставшиеся кружочки банана и рубленые орехи.",
+    "qr": "https://food.ru/recipes/156784-desert-tvorozhnyi-1674641112"
+  },
+  {
+    "id": 6,
+    "name": "Шакшука",
+    "meal": "ЗУ",
+    "active": 12,
+    "time": 25,
+    "batch": 0,
+    "score": 3,
+    "desc": "Яйца в густом томатном соусе с перцем, зирой и паприкой.",
+    "why": "В каждой порции два яйца и много овощей. К соусу хорошо подойдёт кусочек цельнозернового хлеба.",
+    "macros": "яйца|желтки, масло|томаты, перец|овощи",
+    "ingredients": "4 яйца;400 г рубленых томатов;1 сладкий перец;0.5 луковицы;1 зубчик чеснока;1 ст. л. масла;Зира, паприка, кинза",
+    "steps": "На масле размягчите нарезанные лук и перец. Добавьте чеснок и специи на полминуты.|Влейте томаты, тушите 8–10 минут до густоты. Сделайте лунки и разбейте в них яйца.|Накройте и готовьте до схватывания белков и желтков. Посыпьте кинзой.",
+    "qr": "https://lifehacker.ru/recipe/shakshuka-s-percem/"
+  },
+  {
+    "id": 7,
+    "name": "Запеканка с яблоком",
+    "meal": "З",
+    "active": 10,
+    "time": 50,
+    "batch": 1,
+    "score": 3,
+    "desc": "Нежная творожная середина, яблоки и коричная корочка.",
+    "why": "Белок дают творог и яйцо, яблоко добавляет клетчатку и сладость. Попробуйте с парой ложек йогурта.",
+    "macros": "творог, яйцо|творог, желток|манка, яблоко|яблоко",
+    "ingredients": "300 г творога;1 яйцо;25 г манки;60 г йогурта;1 крупное яблоко;Корица, ваниль",
+    "steps": "Разогрейте духовку до 180 °C. Разомните творог, смешайте с яйцом, манкой, йогуртом и ванилью.|Добавьте кубики яблока. Переложите в небольшую форму, посыпьте корицей.|Выпекайте 30–40 минут до плотной середины и румяного верха. Перед нарезкой немного остудите.",
+    "qr": "https://lifehacker.ru/recipe/tvorozhnaya-zapekanka-s-yablokami/"
+  },
+  {
+    "id": 8,
+    "name": "Тост с авокадо и яйцом",
+    "meal": "ЗО",
+    "active": 7,
+    "time": 15,
+    "batch": 0,
+    "score": 3,
+    "desc": "Зерновой тост, лимонное авокадо и рубленое яйцо.",
+    "why": "Цельнозерновой хлеб и авокадо дают клетчатку, яйца — белок. Хрустящий редис хорошо оттенит кремовую начинку.",
+    "macros": "яйца|авокадо, желток|хлеб|хлеб, авокадо",
+    "ingredients": "4 ломтика цельнозернового хлеба;1 авокадо;4 яйца;2 ч. л. лимонного сока;Перец, зелень",
+    "steps": "Сварите яйца вкрутую, охладите и нарежьте. Подсушите хлеб.|Разомните авокадо с лимонным соком. Намажьте на хлеб, добавьте яйца, зелень и перец.",
+    "qr": "На 2: сварить вкрутую 4 яйца. Размять авокадо с лимонным соком. Выложить на 4 зерновых тоста, добавить яйца и перец."
+  },
+  {
+    "id": 9,
+    "name": "Гречка с фаршем",
+    "meal": "О",
+    "active": 15,
+    "time": 35,
+    "batch": 1,
+    "score": 2,
+    "desc": "В одной сковороде с морковью, луком и копчёной паприкой.",
+    "why": "Фарш и крупа дают белок и сложные углеводы. Кетчуп уже содержит соль. Для свежести добавьте салат из капусты.",
+    "macros": "фарш|фарш|гречка|гречка, морковь",
+    "ingredients": "125 г гречки;200 г мясного фарша;1 луковица;0.5 моркови;50 г кетчупа;300 мл горячей воды;Паприка, итальянские травы, зелень",
+    "steps": "Обжарьте фарш с мелко нарезанным луком и тёртой морковью, разбивая комочки.|Вмешайте паприку, травы, кетчуп и промытую крупу. Добавьте воду и доведите до кипения.|Томите под крышкой 18–20 минут до готовности крупы и фарша. Дайте постоять 5 минут.",
+    "qr": "На 2: обжарить 200 г фарша с луком и морковью. Добавить 125 г гречки, 50 г кетчупа, паприку и 300 мл воды. Томить 20 мин до готовности."
+  },
+  {
+    "id": 10,
+    "name": "Фунчоза с курицей",
+    "meal": "ОУ",
+    "active": 15,
+    "time": 25,
+    "batch": 0,
+    "score": 3,
+    "desc": "Упругая лапша с перцем, морковью, кунжутом и соевым соусом.",
+    "why": "Крахмальную лапшу дополняют курица и овощи. Отмерьте соевый соус ложкой, дополнительная соль обычно не нужна.",
+    "macros": "курица|кунжут, масло|фунчоза|морковь, перец",
+    "ingredients": "100 г фунчозы;250 г куриного филе;1 сладкий перец;1 морковь;1 ст. л. соевого соуса;2 ч. л. масла;1 ч. л. кунжута;Чеснок, сок лайма",
+    "steps": "Подготовьте лапшу по инструкции и слейте воду. Нарежьте филе и овощи тонкими полосками.|На горячем масле обжарьте курицу до готовности. Добавьте овощи и чеснок, перемешивайте 3–4 минуты.|Вмешайте лапшу, соевый соус и сок лайма. Прогрейте и посыпьте кунжутом.",
+    "qr": "https://www.gastronom.ru/recipe/55591/funchoza-s-kuricej-i-ovoschami-v-soevom-souse"
+  },
+  {
+    "id": 11,
+    "name": "Гречка с куриной грудкой",
+    "meal": "ОУ",
+    "active": 10,
+    "time": 30,
+    "batch": 1,
+    "score": 3,
+    "desc": "Отварная курица, свежий огурец и соус из йогурта с укропом.",
+    "why": "Крупа и огурец дают клетчатку, грудка и йогурт — белок. Соус и огурец лучше добавлять перед подачей.",
+    "macros": "грудка, йогурт|йогурт, масло|гречка|гречка, огурец",
+    "ingredients": "300 г куриной грудки;120 г гречки;260 мл воды для гречки;200 г огурцов;100 г йогурта;1 ч. л. оливкового масла;Укроп, чеснок, лимон",
+    "steps": "Положите небольшие куски грудки в кастрюлю, залейте водой. После закипания варите на слабом огне примерно 15–20 минут до готовности.|Параллельно залейте гречку отмеренной водой и варите под крышкой около 18 минут. Заправьте маслом.|Смешайте йогурт с укропом, чесноком и соком лимона. Нарежьте огурец и курицу, подайте с гречкой и соусом.",
+    "qr": "На 2: сварить 300 г грудки до 74 °C внутри. Отдельно 120 г гречки в 260 мл воды, 18 мин. Подать с огурцом, йогуртом и укропом."
+  },
+  {
+    "id": 12,
+    "name": "Рис с яйцом и овощами",
+    "meal": "ОУ",
+    "active": 10,
+    "time": 12,
+    "batch": 0,
+    "score": 3,
+    "desc": "Готовый рис, горошек и морковь на сковороде с соевым соусом.",
+    "why": "К рису добавлены яйца и большая порция овощей. Если рис сырой, прибавьте время его варки.",
+    "macros": "яйца, горошек|желтки, масло|рис|овощная смесь",
+    "ingredients": "300 г готового риса;4 яйца;250 г замороженной овощной смеси;1 ст. л. соевого соуса;2 ч. л. масла;Зелёный лук",
+    "steps": "Прогрейте овощи в широкой сковороде с маслом до готовности и выпаривания влаги.|Сдвиньте их к краю, влейте взбитые яйца. Перемешивайте до схватывания.|Добавьте рис и соевый соус, хорошо прогрейте всю порцию до пара. Посыпьте зелёным луком.",
+    "qr": "https://food.ru/recipes/59595-zharennyi-na-skovorode-ris-s-ovoshchami-i-jaicami"
+  },
+  {
+    "id": 13,
+    "name": "Куриный суп с вермишелью",
+    "meal": "О",
+    "active": 15,
+    "time": 40,
+    "batch": 1,
+    "score": 2,
+    "desc": "Прозрачный бульон с курицей, картофелем, морковью и укропом.",
+    "why": "В супе есть курица, но на порцию приходится немного некрахмалистых овощей. Добавьте стручковую фасоль или подайте огурцы.",
+    "macros": "курица|курица|вермишель, картофель|морковь, лук",
+    "ingredients": "300 г куриного филе;1100 мл воды;2 картофелины;1 морковь;0.5 луковицы;50 г вермишели;Перец, укроп, лавровый лист",
+    "steps": "Залейте нарезанное филе водой, доведите до кипения, снимите пену и варите 10 минут на тихом огне.|Добавьте нарезанные картофель, лук и морковь. Варите ещё 15 минут до мягкости овощей и готовности курицы.|Всыпьте вермишель на время, указанное на пачке. В конце добавьте укроп. Для запаса варите вермишель отдельно, чтобы она не разбухла.",
+    "qr": "https://food.ru/recipes/196267-kurinyi-sup-s-vermisheliu-1697721109"
+  },
+  {
+    "id": 14,
+    "name": "Фрикадельки из индейки",
+    "meal": "ОУ",
+    "active": 15,
+    "time": 35,
+    "batch": 1,
+    "score": 2,
+    "desc": "Спагетти и сочные фрикадельки в томатном соусе с базиликом.",
+    "why": "Индейка даёт белок, спагетти — углеводы. Для разнообразия овощей к томатному соусу добавьте запечённый кабачок.",
+    "macros": "индейка|фарш, масло|спагетти|томаты",
+    "ingredients": "300 г фарша индейки;140 г спагетти;250 г протёртых томатов;1 зубчик чеснока;1 ч. л. масла;Базилик, чёрный перец",
+    "steps": "Смешайте фарш с чесноком и перцем. Влажными руками скатайте небольшие шарики.|Нагрейте в сотейнике масло и томаты, положите фрикадельки и накройте. Томите 18–22 минуты до готовности в центре.|Отварите спагетти по инструкции, переложите в соус и добавьте базилик. Для запаса держите соус с фрикадельками отдельно.",
+    "qr": "На 2: из 300 г фарша индейки с чесноком скатать шарики. Тушить в 250 г протёртых томатов 20 мин до 74 °C в центре. Сварить 140 г спагетти."
+  },
+  {
+    "id": 15,
+    "name": "Говядина как у мамы",
+    "meal": "ОУ",
+    "active": 25,
+    "time": 115,
+    "batch": 1,
+    "score": 3,
+    "desc": "Томлёное мясо с томатами, перцем, кинзой и хмели-сунели.",
+    "why": "Много овощей и белка. Для этого варианта берите нежирную говядину. Томатный соус хорошо сочетается с гречкой.",
+    "macros": "говядина|мясо, масло|томаты, лук|томаты, перец",
+    "ingredients": "300 г говядины;300 г крупных помидоров;1 луковица;0.5 сладкого перца;1.5 ст. л. растительного масла;1.5 зубчика чеснока;0.5 ч. л. хмели-сунели;0.25 ч. л. сухой аджики;Кинза, красный перец",
+    "steps": "Нарежьте говядину небольшими кусочками, лук — соломкой. Помните вместе с третью масла и половиной специй. Оставьте на 30 минут в холодильнике.|Разогрейте оставшееся масло в толстостенной кастрюле. Обжарьте мясо с луком. Когда уйдёт лишняя влага, добавьте рубленый чеснок и готовьте ещё 5 минут.|Добавьте нарезанные томаты. Накройте и томите на слабом огне 35–40 минут или дольше, до мягкости мяса.|Добавьте перец, остаток специй и кинзу на 5–7 минут. Выключите и дайте настояться 10 минут.",
+    "qr": "На 2: 300 г говядины, лук, масло, хмели-сунели и аджика на 30 мин. Обжарить, добавить чеснок. Тушить с 300 г томатов 40 мин до мягкости. Перец и кинза на 5 мин."
+  },
+  {
+    "id": 16,
+    "name": "Карбонара",
+    "meal": "О",
+    "active": 15,
+    "time": 20,
+    "batch": 0,
+    "score": 1,
+    "desc": "Спагетти, хрустящий бекон и гладкий соус из яиц и пармезана.",
+    "why": "Бекон и пармезан дают много соли и насыщенных жиров, овощей в пасте нет. К небольшой порции подайте салат с лимоном.",
+    "macros": "яйца, сыр, бекон|бекон, желтки|спагетти|немного из пасты",
+    "ingredients": "160 г спагетти;60 г бекона;2 пастеризованных яйца;40 г пармезана;Чёрный перец",
+    "steps": "Отварите спагетти до лёгкой упругости. Сохраните чашку горячей воды от варки.|Подрумяньте нарезанный бекон. Отдельно размешайте пастеризованные яйца с тёртым пармезаном и перцем.|Соедините горячие спагетти с беконом. Снимите с огня и быстро вмешайте яичную смесь. Влейте немного воды от пасты для кремовой текстуры. Подавайте сразу.",
+    "qr": "https://t-j.ru/carbonara/"
+  },
+  {
+    "id": 17,
+    "name": "Булгур с индейкой",
+    "meal": "ОУ",
+    "active": 15,
+    "time": 35,
+    "batch": 1,
+    "score": 3,
+    "desc": "Рассыпчатая крупа с индейкой, морковью, перцем и зеленью.",
+    "why": "В одной сковороде сочетаются цельная крупа, нежирная птица и овощи. Попробуйте с лимонным соком и петрушкой.",
+    "macros": "индейка|масло|булгур|булгур, овощи",
+    "ingredients": "280 г филе индейки;120 г булгура;1 морковь;1 сладкий перец;280 мл горячей воды;2 ч. л. масла;Паприка, зелень, лимон",
+    "steps": "Нарежьте индейку небольшими кусочками и подрумяньте на масле. Добавьте нарезанные овощи и паприку на 3 минуты.|Всыпьте булгур, влейте воду по пропорции с упаковки. Томите под крышкой 15–20 минут до готовности крупы и птицы.|Дайте постоять 5 минут, разрыхлите вилкой, добавьте зелень и лимон.",
+    "qr": "https://food.ru/recipes/248729-bulgur-s-indeikoi-i-ovoshchami-1743710225"
+  },
+  {
+    "id": 18,
+    "name": "Горбуша с рисом",
+    "meal": "ОУ",
+    "active": 10,
+    "time": 35,
+    "batch": 0,
+    "score": 3,
+    "desc": "Рыба под лимоном, рис и стручковая фасоль с чесноком.",
+    "why": "Рыба даёт белок, фасоль добавляет к рису клетчатку. Подавайте с соком, который остался в форме.",
+    "macros": "горбуша|рыба, масло|рис|стручковая фасоль",
+    "ingredients": "300 г филе горбуши;110 г риса;300 г стручковой фасоли;0.5 лимона;2 ч. л. масла;Чеснок, перец",
+    "steps": "Поставьте вариться рис по инструкции. Нагрейте духовку до 190 °C.|Рыбу смажьте маслом, добавьте перец и лимон. Запекайте под пергаментом примерно 15–20 минут до готовности.|Фасоль отварите до мягкости по инструкции, заправьте чесноком и лимонным соком. Подайте с рисом и рыбой.",
+    "qr": "На 2: сварить 110 г риса. 300 г горбуши с маслом и лимоном запечь при 190 °C 15–20 мин до 63 °C в центре. Отварить 300 г стручковой фасоли."
+  },
+  {
+    "id": 19,
+    "name": "Паста с креветками",
+    "meal": "УО",
+    "active": 10,
+    "time": 35,
+    "batch": 0,
+    "score": 3,
+    "desc": "Черри и шпинат запекаются с креветками и творожным сыром.",
+    "why": "К пасте добавлены креветки и целая порция овощей. Сыр даёт сливочный вкус, поэтому дополнительные сливки не нужны.",
+    "macros": "креветки|сыр, масло|паста|черри, шпинат",
+    "ingredients": "150 г пасты;200 г сырых очищенных креветок;200 г черри;100 г шпината;70 г творожного сыра;15 г тёртого сыра;1 ч. л. масла;Прованские травы",
+    "steps": "Нагрейте духовку до 180 °C. Разложите в форме черри, шпинат, творожный сыр и размороженные креветки. Сбрызните маслом и посыпьте травами.|Запекайте до непрозрачности и плотности креветок, проверяйте с 10-й минуты. В домашнем рецепте на запекание отводится 20 минут.|Параллельно отварите пасту. Переложите в форму, размешайте с соусом и посыпьте тёртым сыром.",
+    "qr": "На 2: 200 г креветок, 200 г черри, 100 г шпината, 70 г творожного сыра, масло и травы. Печь при 180 °C до непрозрачности креветок. Смешать со 150 г сваренной пасты."
+  },
+  {
+    "id": 20,
+    "name": "Треска с брокколи",
+    "meal": "УО",
+    "active": 5,
+    "time": 30,
+    "batch": 0,
+    "score": 3,
+    "desc": "Белая рыба и соцветия брокколи с лимонно-чесночным маслом.",
+    "why": "Треска даёт нежирный белок, брокколи — клетчатку. Если хочется сытнее, подайте с картофелем или булгуром.",
+    "macros": "треска|оливковое масло|брокколи|брокколи",
+    "ingredients": "320 г филе трески;350 г мелких соцветий брокколи;0.5 лимона;1 зубчик чеснока;1 ст. л. оливкового масла;Перец",
+    "steps": "Разогрейте духовку до 190 °C. Разложите размороженную треску и небольшие соцветия в форме.|Смешайте масло, чеснок, лимонный сок и перец. Полейте рыбу с овощами. Запекайте 15–20 минут до готовности рыбы. Если нужно, оставьте брокколи ещё на несколько минут.",
+    "qr": "На 2: 320 г трески и 350 г брокколи полить маслом, лимоном и чесноком. Печь при 190 °C 15–20 мин до 63 °C в центре рыбы."
+  },
+  {
+    "id": 21,
+    "name": "Салат с тунцом и фасолью",
+    "meal": "УО",
+    "active": 10,
+    "time": 10,
+    "batch": 0,
+    "score": 3,
+    "desc": "Белая фасоль, огурец, красный лук и острая лимонная заправка.",
+    "why": "Фасоль добавляет к тунцу и белок, и клетчатку. Промойте фасоль и попробуйте салат до того, как посолить.",
+    "macros": "тунец, фасоль|масло|фасоль|фасоль, огурец",
+    "ingredients": "160 г тунца в собственном соку;220 г белой фасоли без жидкости;1 крупный огурец;0.5 красной луковицы;1 ст. л. масла;1 ст. л. лимонного сока;Горчица, петрушка",
+    "steps": "Нарежьте лук полукольцами и смешайте с лимонным соком. Промойте фасоль, слейте жидкость из тунца.|Нарежьте огурец, разломите тунца вилкой. Смешайте всё с маслом, каплей горчицы и петрушкой.",
+    "qr": "https://lifehacker.ru/recipe/prostoj-salat-s-tuncom-i-fasolyu/"
+  },
+  {
+    "id": 22,
+    "name": "Куриные бёдра с картошкой",
+    "meal": "УО",
+    "active": 12,
+    "time": 60,
+    "batch": 1,
+    "score": 2,
+    "desc": "Куриные бёдра и румяные дольки с паприкой на одном противне.",
+    "why": "Картофель здесь служит гарниром. Дополните порцию овощами, например свежей капустой с укропом.",
+    "macros": "курица|курица, масло|картофель|картофель",
+    "ingredients": "2 крупных куриных бедра;400 г картофеля;2 зубчика чеснока;1 ст. л. масла;1 ч. л. паприки;Розмарин, перец",
+    "steps": "Нагрейте духовку до 200 °C. Нарежьте картофель небольшими дольками, перемешайте с маслом, паприкой, чесноком и розмарином.|Разложите одним слоем на противне, добавьте приправленные куриные бёдра. Запекайте 40–50 минут, до мягкости картофеля и готовности курицы у кости.",
+    "qr": "На 2: 400 г долек картофеля и 2 куриных бедра натереть маслом, паприкой и чесноком. Печь при 200 °C 40–50 мин до 74 °C внутри курицы."
+  },
+  {
+    "id": 23,
+    "name": "Кускус с фетой",
+    "meal": "УО",
+    "active": 10,
+    "time": 12,
+    "batch": 0,
+    "score": 2,
+    "desc": "Огурцы, томаты, рассыпчатый кускус, фета и лимонная заправка.",
+    "why": "Овощей достаточно, но основным белковым продуктом служит небольшая порция солёной феты. Для сытности добавьте фасоль.",
+    "macros": "фета|фета, масло|кускус|огурцы, томаты",
+    "ingredients": "110 г кускуса быстрого приготовления;140 мл кипятка;200 г томатов;1 огурец;80 г феты;1 ст. л. масла;0.5 лимона;Петрушка",
+    "steps": "Залейте кускус кипятком по инструкции на пачке. Накройте на 5 минут и разрыхлите вилкой.|Нарежьте огурец и томаты. Смешайте с крупой, лимонным соком, маслом и петрушкой. Сверху раскрошите фету.",
+    "qr": "https://food.ru/recipes/121196-salat-iz-ovoshchei-i-kuskusa-1645955126"
+  },
+  {
+    "id": 24,
+    "name": "Курица с грибами в сливках",
+    "meal": "УО",
+    "active": 15,
+    "time": 25,
+    "batch": 1,
+    "score": 2,
+    "desc": "Сочная грудка с шампиньонами, чесноком и тимьяном.",
+    "why": "Курица даёт белок. Сливки добавляют насыщенные жиры. Возьмите сливки 10% и подайте со стручковой фасолью.",
+    "macros": "грудка|сливки, масло|сливки, грибы|шампиньоны",
+    "ingredients": "300 г грудки;250 г шампиньонов;150 мл сливок 10%;1 зубчик чеснока;2 ч. л. масла;Тимьян, перец",
+    "steps": "Разрежьте грибы на пластинки. На широкой сковороде выпарите из них влагу и подрумяньте на масле.|Добавьте небольшие кусочки курицы и готовьте 5–6 минут, перемешивая. В конце добавьте чеснок.|Влейте сливки, приправьте и тушите на слабом огне ещё 7–10 минут до готовности курицы.",
+    "qr": "На 2: подрумянить 250 г грибов, добавить 300 г грудки кусочками на 6 мин. Влить 150 мл сливок, добавить чеснок. Тушить до 74 °C внутри курицы."
+  },
+  {
+    "id": 25,
+    "name": "Картофель с красной рыбой",
+    "meal": "УО",
+    "active": 10,
+    "time": 65,
+    "batch": 0,
+    "score": 2,
+    "desc": "Печёный картофель с творожным сыром, укропом и слабосолёной рыбой.",
+    "why": "Рыба и сыр уже солёные. К ним подойдёт хрустящий свежий огурец. Картофель посолить дополнительно не обязательно.",
+    "macros": "рыба, сыр|рыба, сыр|картофель|картофель в кожуре",
+    "ingredients": "2 крупные картофелины;120 г слабосолёной красной рыбы;60 г творожного сыра;0.5 лимона;Укроп, перец",
+    "steps": "Вымойте и обсушите картофель. Наколите вилкой и запекайте при 200 °C около 50–60 минут, до мягкости.|Надрежьте вдоль и разрыхлите мякоть вилкой. Смешайте сыр с укропом. Добавьте в картофель вместе с ломтиками рыбы и соком лимона.",
+    "qr": "На 2: наколоть 2 картофелины. Печь при 200 °C до мягкости, около 55 мин. Надрезать, добавить 60 г творожного сыра, укроп и 120 г слабосолёной рыбы."
+  },
+  {
+    "id": 26,
+    "name": "Жареная картошка",
+    "meal": "УО",
+    "active": 20,
+    "time": 35,
+    "batch": 0,
+    "score": 1,
+    "desc": "Золотистые ломтики с луком, чесноком, укропом и солёным огурцом.",
+    "why": "Здесь много жареного картофеля и мало белка. Подайте как гарнир к яйцу или рыбе, добавьте свежую капусту.",
+    "macros": "мало|масло|картофель|картофель, лук",
+    "ingredients": "500 г картофеля;1 луковица;1 зубчик чеснока;2 ст. л. растительного масла;1 солёный огурец;Укроп",
+    "steps": "Нарежьте картофель ровными брусочками, промойте и тщательно обсушите. Лук нарежьте полукольцами.|Разогрейте масло на широкой сковороде. Распределите картофель тонким слоем. Первые 4–5 минут не трогайте, затем время от времени переворачивайте.|Когда картофель почти готов, добавьте лук и доведите до мягкости. В конце добавьте чеснок и укроп. Подавайте с огурцом.",
+    "qr": "https://lifehacker.ru/recipe/zharenaya-kartoshka-s-lukom/"
+  },
+  {
+    "id": 27,
+    "name": "Скумбрия с лимоном",
+    "meal": "УО",
+    "active": 10,
+    "time": 35,
+    "batch": 0,
+    "score": 2,
+    "desc": "Запечённая рыба на луковой подушке с лимоном и чёрным перцем.",
+    "why": "В скумбрии много белка и ненасыщенных жиров. Для клетчатки подайте рядом большую порцию салата из огурцов и зелени.",
+    "macros": "скумбрия|скумбрия|лук|лук",
+    "ingredients": "2 филе скумбрии;1 луковица;0.5 лимона;Укроп, чёрный перец",
+    "steps": "Нагрейте духовку до 190 °C. Нарежьте лук тонкими кольцами и положите в форму. Удалите косточки из филе.|Положите рыбу на лук, добавьте перец и тонкие дольки лимона. Запекайте около 20–25 минут до готовности. Посыпьте укропом.",
+    "qr": "https://lifehacker.ru/recipe/skumbriya-zapechyonnaya-s-limonom/"
+  },
+  {
+    "id": 28,
+    "name": "Салат с курицей и капустой",
+    "meal": "УО",
+    "active": 10,
+    "time": 10,
+    "batch": 0,
+    "score": 3,
+    "desc": "Хрустящая капуста, огурец, готовая грудка и йогуртовый соус.",
+    "why": "Курица и йогурт дают белок, свежие овощи — клетчатку. Для более плотного обеда добавьте кусочек зернового хлеба.",
+    "macros": "курица, йогурт|йогурт|овощи|капуста, огурец",
+    "ingredients": "240 г готовой куриной грудки;250 г капусты;1 огурец;90 г йогурта;1 ч. л. горчицы;1 ст. л. лимонного сока;Укроп",
+    "steps": "Тонко нашинкуйте капусту и слегка помните с лимонным соком. Огурец нарежьте соломкой, готовую курицу разберите на волокна.|Соедините йогурт с горчицей и укропом. Смешайте с салатом перед подачей. Если грудка сырая, сначала отварите её, как в рецепте № 11.",
+    "qr": "На 2: нашинковать 250 г капусты, помять с лимоном. Добавить огурец и 240 г отварной грудки. Заправить 90 г йогурта с горчицей и укропом."
+  },
+  {
+    "id": 29,
+    "name": "Картофель с селёдкой",
+    "meal": "ОУ",
+    "active": 10,
+    "time": 30,
+    "batch": 0,
+    "score": 2,
+    "desc": "Отварной картофель с селёдкой или скумбрией, луком и укропом.",
+    "why": "В слабосолёной рыбе уже есть соль. Подавайте со свежими огурцами и редисом, картофель заправьте ароматным маслом.",
+    "macros": "сельдь или скумбрия|рыба, масло|картофель|картофель, лук",
+    "ingredients": "450 г картофеля;180 г готового филе слабосолёной сельди или скумбрии;0.5 красной луковицы;1 ст. л. подсолнечного масла;Укроп, лимонный сок",
+    "steps": "Разрежьте картофель на равные части и отварите до мягкости, обычно 15–20 минут после закипания.|Пока варится картофель, нарежьте лук полукольцами и сбрызните лимонным соком. Проверьте рыбу на кости и нарежьте.|Слейте воду, заправьте картофель маслом и укропом. Выложите рядом холодную рыбу и лук.",
+    "qr": "https://food.ru/recipes/100763-kartoshka-s-seledkoi-i-lukom"
+  },
+  {
+    "id": 30,
+    "name": "Паровые котлеты из индейки",
+    "meal": "ОУ",
+    "active": 15,
+    "time": 40,
+    "batch": 1,
+    "score": 2,
+    "desc": "Кабачок делает фарш сочным, укроп и чеснок добавляют аромат.",
+    "why": "Основу составляет нежирная индейка. Кабачка в самих котлетах немного, поэтому подайте к ним салат или брокколи.",
+    "macros": "индейка, яйцо|желток, фарш|кабачок|кабачок",
+    "ingredients": "300 г фарша индейки;130 г кабачка;1 небольшое яйцо;1 зубчик чеснока;Укроп, перец",
+    "steps": "Натрите кабачок и хорошо отожмите. Смешайте с фаршем, яйцом, измельчённым чесноком и укропом.|Влажными руками слепите небольшие котлеты. Уложите в корзину в один слой, оставив промежутки.|Готовьте на пару 20–25 минут с момента появления пара. Проверьте готовность в середине самой крупной котлеты.",
+    "qr": "На 2: 300 г фарша индейки, 130 г тёртого отжатого кабачка, яйцо, укроп. Слепить котлеты. На пару 20–25 мин до 74 °C внутри."
+  },
+  {
+    "id": 31,
+    "name": "Красная рыба на пару",
+    "meal": "УО",
+    "active": 5,
+    "time": 25,
+    "batch": 0,
+    "score": 3,
+    "desc": "Форель или сёмга, два вида капусты и лимонный сок.",
+    "why": "Жирная рыба даёт белок и ненасыщенные жиры. Брокколи и цветная капуста обеспечивают овощную часть порции.",
+    "macros": "рыба|рыба|овощи|брокколи, капуста",
+    "ingredients": "320 г филе форели или сёмги;180 г брокколи;180 г цветной капусты;0.5 лимона;Перец, укроп",
+    "steps": "Уберите кости, разделите рыбу на равные куски и поперчите. Разберите капусту на небольшие соцветия.|Выложите рыбу и овощи рядом в паровую корзину над кипящей водой. Накройте. Готовьте 12–18 минут в зависимости от толщины рыбы.|Проверьте готовность в центре. Подавайте с укропом и лимонным соком.",
+    "qr": "На 2: 320 г форели или сёмги, по 180 г брокколи и цветной капусты. Готовить на пару 12–18 мин до 63 °C в центре рыбы. Добавить лимон."
+  },
+  {
+    "id": 32,
+    "name": "Паровой омлет",
+    "meal": "ЗУ",
+    "active": 5,
+    "time": 25,
+    "batch": 0,
+    "score": 3,
+    "desc": "Воздушный омлет с молоком, мелкими соцветиями брокколи и сыром.",
+    "why": "Яйца дают белок, а брокколи добавляет к завтраку клетчатку. Для более сытной порции подайте с ржаным тостом.",
+    "macros": "яйца, сыр|желтки, сыр|молоко, овощи|брокколи",
+    "ingredients": "4 яйца;120 мл молока;180 г брокколи;30 г сыра;1 ч. л. масла;Зелень",
+    "steps": "Брокколи мелко нарежьте. Размешайте яйца с молоком и тёртым сыром.|Смажьте маслом небольшие жаропрочные формы, разложите брокколи и влейте яичную смесь. Поставьте в паровую корзину.|Готовьте под крышкой 15–20 минут с момента появления пара до полного схватывания в центре. Посыпьте зеленью.",
+    "qr": "На 2: 4 яйца, 120 мл молока, 30 г сыра и 180 г мелко нарезанной брокколи. Разлить в формы. На пару 15–20 мин до полного схватывания."
+  },
+  {
+    "id": 33,
+    "name": "Паста с лососем",
+    "meal": "ОУ",
+    "active": 15,
+    "time": 25,
+    "batch": 0,
+    "score": 2,
+    "base": 2,
+    "desc": "Лосось или форель в сливках. По желанию добавьте дорблю.",
+    "why": "Рыба даёт белок. Сливки богаты насыщенными жирами, а слабосолёная рыба и дорблю содержат много соли. Подайте пасту с салатом из свежих овощей.",
+    "macros": "лосось или форель, сыр|рыба, сливки, сыр|макароны|немного из макарон и лука",
+    "ingredients": "200 г лосося или форели (слабосолёной, копчёной или сырой красной рыбы);250 г макарон;200 мл сливок 23%;1 небольшая луковица по желанию;70 г сыра дорблю по желанию;Чеснок по желанию;Соль для воды",
+    "steps": "Варите макароны в подсоленной воде на 2 минуты меньше, чем указано на упаковке. Сохраните немного воды от варки.|Если используете лук и чеснок, обжарьте их 2 минуты. Нарежьте рыбу кубиками. Чеснок можно вынуть.|Добавьте рыбу и обжаривайте 2 минуты. Влейте сливки и тушите ещё 2 минуты. Если рыба сырая, доведите её до готовности. По желанию вмешайте раскрошенный дорблю.|Переложите макароны в соус, понемногу подлейте воду от варки, примерно половник. Перемешайте и выключите огонь. Дайте макаронам дойти в соусе.",
+    "tip": "Если готовите заранее, отварите макароны до готовности, слегка промойте и сбрызните маслом. Смешайте с соусом перед подачей. Густой соус разбавьте водой от варки, бульоном или сливками.",
+    "qr": "250 г пасты варить на 2 мин меньше. Обжарить лук и чеснок 2 мин, 200 г лосося ещё 2 мин. Влить 200 мл сливок 23%, тушить до готовности. Дорблю 70 г по желанию. Вмешать пасту и немного отвара."
+  },
+  {
+    "id": 34,
+    "name": "Творожная запеканка",
+    "meal": "З",
+    "active": 15,
+    "time": 50,
+    "batch": 1,
+    "score": 2,
+    "base": 4,
+    "desc": "Без муки, с манкой и ванилью. Сверху золотистая сметанная корочка.",
+    "why": "Творог и яйца дают белок. В запеканке есть добавленный сахар и мало клетчатки. Подайте с кислыми ягодами без сладкой поливки.",
+    "macros": "творог, яйца|творог, сметана, желтки|манка, сахар|мало",
+    "ingredients": "730 г творога;1 ч. л. разрыхлителя;50 г манки;2 яйца;90 г сахара;80 г сметаны;Ваниль;Масло для формы",
+    "steps": "Разогрейте духовку до 180 °C. Протрите творог через сито, чтобы запеканка получилась гладкой.|Оставьте немного сметаны для верха. Смешайте творог, яйца, манку, сахар, разрыхлитель, ваниль и остальную сметану.|Смажьте форму маслом, выложите смесь и разровняйте. Смажьте верх сметаной.|Выпекайте около 35 минут при 180 °C до золотистого цвета и плотной середины.",
+    "tip": "В записи для ванили указано «1 стр» без расшифровки. Добавьте по вкусу.",
+    "qr": "Протереть 730 г творога. Смешать с 2 яйцами, 50 г манки, 90 г сахара, 1 ч. л. разрыхлителя, ванилью и 80 г сметаны, оставив часть для верха. В смазанную форму, сверху сметана. 180 °C, 35 мин."
+  },
+  {
+    "id": 35,
+    "name": "Вишнёвый пирог",
+    "meal": "ДОУ",
+    "active": 15,
+    "time": 65,
+    "batch": 0,
+    "score": 1,
+    "base": 6,
+    "desc": "Вишня под воздушным тестом. Кусочек на десерт после обеда или ужина.",
+    "why": "Вишня даёт клетчатку и кислинку, а в тесте есть сахар и сливочное масло. Выберите небольшой кусочек после основной еды.",
+    "macros": "яйца, молоко|сливочное масло, желтки|мука, сахар, вишня|вишня",
+    "ingredients": "300 г замороженной вишни без косточек;2 яйца;60 мл молока 3,5%;30 г сливочного масла;110 г муки;1 ч. л. разрыхлителя;120 г сахара (можно поровну белого и коричневого);1 ч. л. ванильного сахара;Масло для формы;Сахарная пудра и мороженое по желанию",
+    "steps": "Смажьте форму сливочным маслом и высыпьте в неё замороженную вишню. Разогрейте духовку до 180 °C.|Взбейте яйца до светлой пены. Порциями добавьте обычный и ванильный сахар. Взбивайте до густой устойчивой пены.|Подогрейте молоко со сливочным маслом, пока масло не растает. Влейте тёплую смесь в яичную и взбейте до однородности.|Просейте муку с разрыхлителем прямо в смесь и аккуратно вмешайте силиконовой лопаткой. Залейте тестом вишню.|Выпекайте при 180 °C 40–50 минут. Воткните шпажку в тесто, она должна выйти сухой. Если верх быстро темнеет, накройте фольгой блестящей стороной к пирогу.|По желанию подайте с сахарной пудрой и шариком мороженого.",
+    "qr": "В форму 300 г вишни. Взбить 2 яйца со 120 г сахара и 1 ч. л. ванильного сахара. Влить 60 мл молока с 30 г растопленного масла. Вмешать 110 г муки и 1 ч. л. разрыхлителя. Залить вишню. 180 °C, 40–50 мин."
+  },
+  {
+    "id": 36,
+    "name": "Салат с курицей или индейкой",
+    "meal": "УО",
+    "active": 20,
+    "time": 30,
+    "batch": 1,
+    "score": 3,
+    "base": 4,
+    "desc": "Фасоль, обжаренные шампиньоны, варёные яйца и свежий лук.",
+    "why": "Птица и яйца дают белок, фасоль — ещё и клетчатку. Шампиньоны и свежий лук добавляют текстуру. Для обжарки достаточно тонкого слоя масла.",
+    "macros": "птица, яйца, фасоль|масло, желтки|фасоль|фасоль, грибы, лук",
+    "ingredients": "1 банка фасоли;500–700 г курицы или индейки;200–400 г шампиньонов;3–4 яйца;1 луковица;Масло для жарки, перец, соль и приправы по вкусу",
+    "steps": "Варите яйца 10 минут после закипания. Остудите, очистите и нарежьте. Лук нарежьте мелкими кубиками.|Нарежьте курицу или индейку небольшими кусочками. Обжарьте на масле с солью, перцем и любимыми приправами до полной готовности.|Нарежьте шампиньоны. Отдельно обжарьте их на масле с такими же приправами, пока не выпарится влага и грибы не подрумянятся.|Слейте жидкость из банки фасоли и прогрейте фасоль на сковороде. Смешайте с птицей, грибами, яйцами и луком.",
+    "qr": "500–700 г курицы или индейки и 200–400 г шампиньонов нарезать, обжарить отдельно на масле со специями до готовности. Фасоль из 1 банки прогреть без жидкости. 3–4 яйца варить 10 мин. Нарезать яйца и луковицу, смешать."
+  }
+]
+</script>
+<script type="application/json" id="qr-images">
+{"1":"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","2":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACsklEQVR42u2aMdKrOBCEvzHekjN8A/km8p5kj4I42YObwA0gk6uwegPJ3n3Zn70AEaKOpkbdPa0x8aNvvfDDrwEbsAEb8GfA3czMbruZ6QowmtmdOfI2M7PLecuDpM1LOpyWoIzTEkSX+iXIDidJJmk5c5vNdoE9TGOntD8YwW0wls6K7RYC9AuD7NYvs/Lb7swxn557rv/3Nv/8nf/azU+/wG1Mvxo1F2BQhv0B3evG+qTcMS7QS6e/XKuZXcGPArf5Cd63cvwyMzt5eXpJUuoXyLz8PFgGCJY7SVI+ue95zJG33QFd3QbY9eUXuPC6M8fL6ZVrvHRpf4Ad4KehCDu8+6rvZ7aF0jRk6JcgU+qXIKBfQjRp89NwYluIpA34co+TJuxw0lTOgnT28oSYcVoYpFSJGi/ZUVvq1OWRJLoEQQB++py18iBJS4jlOg25S/0CUvqecXru8bV7gE6bnwa61JdiQYiNe6R6jw63AblLeEUd1TKeOtDoNY1y2irp+GmoVboA63M8vS2cdXnf9scc5RLrYLIbzPHttD5m0dJCKeEn6BL+K+yFe87ue6RpKGFqtMNtXrH8rMJ+dmrWEmLuEr4WBEwJqtpLbaj4OMDimmPha+jO7ns+aSFd2sM06grrEx3sD4bMyx7B2sReIoyP/YngNi99o7KzUzNWqlDzQfsQNX0bKjaCMq5EOyXv6VIvVR1rE/s05P9YWIp2UIYKp6XlPYSYC81YnbKK/QHwii3vUdH3oRaELlXSaZdLG1C0Kpa3ZKyEho17LqVfpIN+Nklaw8T76tbHbDUEymcfSUv4vgTVF5ya9zTu+R040qXyzkW/QO60wZBpCyxlBSG/b6zP0Y4SAvG6r0/adth3O6x0TxF2fSaNplx1NUOH2/x3xGgPOdbWvhuwARvwDwD/BXARtAVeuRUOAAAAAElFTkSuQmCC","3":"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","4":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACuElEQVR42u2aO7KjMBBFT4OrcCbvQN6JvDPJO5N3AjuADKpAdwLhmRe+bAJBSkdd3ffXMvGrb+r45XcVXoVX4VX4u8LFzMzui73guC9mVv+9OczMrGu8j17SjtM7deAkdbA8AQZJanh6kDT7jO2DlNGOUwbAZ7QPM0STNDa/hcszJLsN0zOkAkyv2F3Y81PbWLIdN36S7cNMsNJ8e+pySdqHmVAhKEdJGoNsHySp9eWazOwG/p06hukJ3XFfwjvBZl8ea3d6zm/2mcIwQ6yY/ONfy9OzPKE77AGx3zevjIbFj0SZmb3oWp+ejLQ6ZUyavRL9CkT61Ump9emxmLrDTU9iOe5MJg6nMSTtwEfNY0+O9JJUuSrHAnilAm4MLU/Pl9i/EqdfnSpCewlwUrLG2wOx9NIIBdwI2sFXJCJIzbcHGGaCCoOUsR28ku0AND49Uo6lX/GSaXUnBI1E04o/NXTb2FNdVjpBx6TaHmmsHWx6ek74/btcqltV+vViLklSObGnX934DYGi7biRqNYt6evd9asbedvOEjId2wPeBSC0bkln4CSpMx9URWhofXoq7p72KldZKNWtwnTSWePMlQGcciy9ZkKyKgtPZ9p8HBZFr8le2GZ+/Eg3mF7xFM+leeyJlcqj1XiDXqrxhsamVfN557KuNoTjvlhMtplZ1HHbHgSV5sPUVDlcFXv+BfOD1LypkJRK/3WmpwNz51HwUs3fefHSv77glWrFNT31UkFI9FUFVZq3065eeQ8Mc72qS5lSXyLYPsz+SgvrlVRjSKebMK1VNVfSv1SzVbNFr9krnXHYT9/R/BMEJ5ltdzd+UmGzcO5YpvXnT3xfaKiwPaZXtNswE1LHMEPLpqIWVmXsZTasS8ho3x58TDuLxXTlPfVSQSwM33RZ150L7Hr2fRVehVfhfyj8AwR1zPfEXMytAAAAAElFTkSuQmCC","5":"iVBORw0KGgoAAAANSUhEUgAAAR8AAAEfAQAAAABQLP/gAAACOUlEQVR42u2aMZKkMAxFn9pdRWeebENzE8/NoG9G38TcwGR0FfA3MEywyW66pXZCGX4kW9KThIm/Lt34h/URfUQf0f8sQlIFoJOmwbSSJoCoCYAkHQ7slCRtMH9zQCwMR9DcM1zm8XBVXnaDpc922x8A9rZUwOzhzVteI2EFuIV16V0GjDzu9lj6POo8fkcmyDqANBG2ToWnaY0FpNWLCWYzuwMvAUv/Enuce55m9uUjKZ6rwkBQTdL5ONfhgAvSBHQqWUdQJY+2wflSLrggFgbCuuSJ226p/Hw8XNHhee7HZRDVJNnmgQ7PWDAeYY2ahiOskKWtU8kCopdYIEFX0zRog6TRtq7CcITViwlocTBNSNdliCWLsDpxhEpWO/cLhq5qyYUj3IFYehPLL8HtIFae0NUZTF4AuWXDB7MZ+4PZZFqsz2b2WHofSTFJLQhwtEqR0HZuMoI0DScdEn52mrCtq064oJGxyg8haSOWPPrgglP0tPdjydOge6eGy6SnCB4aZ2eZ1JB4wlpSvBoFeHGEmiZsI561ccnj6QiHK0CWVsjjde50NU0cQfISC15222OFlhRfo23vr/mb8PbCBVfXKGmEMxV0Z7Hspkzi6hpZS5EAaRr8cEFNkraukiWtsdDmanLVL2ggSB7tCo7tarjoF/wh2u/vVF6jmaWSZZu3aVJ6jrax9A2N0tN2i9XVNCkWkD1iAbt3s30Pt+BsmrT0WbR5qt6WSrZj9zBNss/vVh/RR/QRAb8BPmT+s+PWkNYAAAAASUVORK5CYII=","6":"iVBORw0KGgoAAAANSUhEUgAAAR8AAAEfAQAAAABQLP/gAAACOklEQVR42u2aQbKbMBBE34BT8k7/BvJN5Juhf5ScJHAT+Qaww1VCnQXgn8om2SayNipgNprqme5pYeKPSx1/sd5B76B30L8chKQZACeNQ8XNQO1XrxGAINUG8hQkFSAaPD+I6ot73BjO9LQAlck6WG4M9JqZkuwKYPvWUrVMyZ5XgpKV50erDaPrlzBZ2tzqc1PtMEgqbg5S7VeIotccxuH4VpthhDmMg5VftkYYAb3WHEZU8JLqQRP7agEFYQScclQFn6NeKHDNpEDJtH5hIrFLo9pEIVx2NpTMiekHPK/hu2rn18d96MvF5yZI0U93pHWxwdiuu0gEYtKF5daILoiJ7Ur4VNevPk+yAvBJ34JAPnvBcVoVCBL96vPrqRFStOJmGOilvL/MDLVffRuMoByTSdKI/UKRUNshRdj5b9xREJMVNxOTNSOQlfcKkPazg+nQBW5uwzJZ4gibmZlqv4QctZl/3GLqyzPkZoyzr3o4puRzUyuMkKzgM5hWgo4mkPbqaKIQ7M7m9LhB3a4+T6o8Q56k0oI6PCbFQadRAEEyaYbBSiuFML+sgXSKIdwclFoalkesQBg5jDPt3NhGL/jNNdpNwxMaVlxb3qGkdIhEFdg7g1dLt0nLDazgczRdDr/ANTMsjxzKWJI0DvUwCvpmTPQzBVEHJjiuExryDjkv1Oq3wsOonReT1c6tTd0mKZ/QT/uMMLShCzqAh5ldWKIS29VPd6yw3KJJy8f/jwJ7/271DnoHvYOAn5WEMzPavZVdAAAAAElFTkSuQmCC","7":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACwUlEQVR42u2aPa6kOhSEv4P7CTLfHbh34t4Z9MoGdmJ2ABktAfUCw8zVRDebwHZkWRWVzl/VsYkfnbnhh6cCK7ACK/BnwNXMzDqYBpl9zTaYdau9aA4zM2sK5zFI2gHeDe38jCZtPvGGVpKKD7PJGljthfbPVxgx69b4Vo6soWbhfazdmF9oh/nFWWvPt3uQ9PFLGGncGlIcmkoPAFEnML/eegCTzsMv8Aa8VHxyzWb2gPCW2+/XXHs+ZmaF0+MlSVt++IQU7XSbT3A6SdJZLj1IWsIItNKIafMae2gXIHf7XpJSwfQApo0g4TaIug5u89JQMD15LBw5rPMJTlqlabDHx56Tnd8wZTd2p2198ubo1jhyHp1P4D7d+qSn9Nqj4cz9XdJClOWic+YSZIUn103BZPYAJtMDrxGnNdTOtQAnEMZeOxCF0xI02A7EwQrvXEEybT7R47bfEmPkdBtBKpweSbK91TXwBA2nkxJob5cw9lb83NPjNsLY30FEu9xhkxksPbl2fIrD76ySUhykzWssuXM9sh326/hv654RwKeJxrHGhJp2I6opu3MpxcF2fAJp8ykO2lulOOS5p2ouIKfT6XQr0xRz7YlVc43oY19hBD72pD8Pv4S3HY+PPavmIg44LfOrdzs+RWvc+gVwdISxeDN1ftEc3SVJYZKsW+2VbZ9JVZJe1k42DaNyYxdu8ym7P8XPPa1uJqL4vr4Yilfs03C0q8URe7DG93DmFcU3uVq433Ptc64gMm1/j0ZlS9LLB7s8+Eu4W36sYyHQKtHbn9KcZfwSitZcd2nW3i5AXnD1ea3T1+i591x2WTt7uwTpdFq49Xtf6cFy9ABef1iiXcJY/Z6LnjiYNsKIvk1B9LX2SHsrjWi//2R4abDbhy57LMw/NK6N32ovbIfZdFjHXPQPDavfviuwAivwHwD/B0l1iPniHBWfAAAAAElFTkSuQmCC","8":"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","9":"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","10":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACuUlEQVR42u2aMbKDOBBE3yBX4Uy+Ab6JfDPBzeAmcAPIoAroDST//Zv9bANJGWYIPDXTPd0aE386S8MfTw2sgTWwBv4tcDMzs+dmH7jsxWQNxwvgMjOzpvA8dpLO9Oz2zT7xsuf2hoZWkoovs8ka8BqH5nrSjThpXT6kyuoLTg+S1m7EznbtpNvtfgY7AaKd7QrRJM3Fg5SfPnD5tRvRo9UcrEJzCgy6ARhwm73BTrb3pBu81JeensXMHmxhkDv8ChGgG2k4zMwKx5581sRcQNQJnfp/35WMPdt7Mpl1X0wOpkereVJzPVk+Q1M8c8Xb7V4juatwu5dE4rGCqyf9d8hjoWn3MzH3mGmnG2Pp6dEYTbvXiE68xmhnqznoptVM6elZOyklpL+dNJPSkwgMsOKrB2lPXLUn7NHKF6hVeHp+TTq4JDFSx2XBUbEHSz2ms127NCd3v0qqcOwZI+DnoIzQd3pS4rGKPXl47nOrJUbHzjZXVtGKfYm9zMw+6HG8uhGZX5cP1+Owd6h+z5jnQbLDoxMv9TrbXFKFzz39TfvTXKG/Xeb3nU6lE7tmMqNHy8n6ai5pDqqaK/umP55qYi7AV0NjCyO327o56Gp3P0/mTrY3w+20lG3FN4Cfopn5FQZ3Hq8l6nY7TD3p3qJ4tzCrrGw5h/7rHVZJKklz6HXCV2yphzZ5ZMkLqtjTuB2CZM/0+/EiWMNhQX1trgjtShBOWZJm5vopsHpT0Y3xv4xu+g5DRTdX2tD49d1Nuy7Wcz2BgbqhoROWaKZ9e0+9Ow8LMhIg1Q0Na8DPkMz3IU2Hktlr+XDXPalMYFzP7R16dzxZPkNSGkNT05OKqFe70w263b69Q68HMOmuGxo3+CnKTvwMgJ8nSdurioqkH9o1XeT4OSi7Yne+zymX2K2ufdfAGlgD/4fAfwATWpImqkXKyQAAAABJRU5ErkJggg==","11":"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","12":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACuUlEQVR42u2asbG0OBCEv0FbxXpsBiITvUwuFLSRHYRwGUAG4LF1i/o3pL33fu/3zpDkiKLGmpruUfeMiT86W8cfnhbYAltgC/yzwMPMzO7HCFx3WCK8HizGZWZmXb3pQdLuJb17aZ6kc1hB716SrFyS1prLbLEO2L7o4BhDVH88WGKurFgxuG7fn8cY4mS9WP52/94wsMY9P779M+LOY4TrBl4xVZ+eH9yzE2Rv8DN691pD456cHgD63c+TvX+/AKicmgdJ0gnBdIPti6s/gWdykqTUwGVv8AVHIQJ4ZTkWqgeXl3DnsAZJ2v08JXcOK5i0+xnVnR6tAL00Y9IOEzCsIer7VMw9R5in5E4I0o1hheRO/IzMHixWe2MnqHSugjHciVcEhlxSlYNrwkkr6A0wJcAXqIXawYWfSdf9GMNP63D7Igv32ETF03Q8/PzschHhJM1TSV1XPffE/E7O4ArCFaXBsDK1d09MuWwsM5F0lsa+f+ipbsXuXmZhJvF6+Bm7cYRn5LLH5/FcuaHhTgDdOGyKiV4rU5etsmZoKNHvMCV6rSGStSgwrEzVg2uJnTseBOt42bgoXfbYzEznEWQNXOh1x88UsVVMQ647m1XPPdsXnTvZTMmdH7bxUpFelXOPpFh8U70ZNE/Q70VzrdRuaOy5UD4OD3z8HlzTXDCsi3XXsIUZ3cDPeVgaol73NqnI4NI5rEGlsSd3DpqxPDqtflLxPcEpWfrP76FuM7Urlldy2mGSZThd92FdZB+rrG1o2B144k78M5aJO1f+2URF3smIZZ5D4Z7cx5qosA6OcYlFmUK/jUEye3xiqt/QGJa/xDVos0m8/A6pY/hnbCsIpYcr/japEPRtzgUEJSjq8xiXCL3WxZI7j7H5PWVDgxDzjF3Z74llla7iZ6G1te8W2AJb4P8Q+At+HHGViSXXHgAAAABJRU5ErkJggg==","13":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACxklEQVR42u2aO7KENhBFTw/jElUONDvQ7ETPK0PsDHYCoTPIoAq4DsSMHb7MgaRMqo661J97uk386swPfnmqYTWshtXwd4armZm1q/3wgPU9mp67vcf0OM3M7FG4H4OkA8LQn0/8RNccTlO0CydJBf8eJC1hwA63hKHT4TRFgVsAO9wCnUmaio9CP3Ymt63v0ezAT1E19/zHcI29mr0Fuovd4sBVvHtycEk6nKREowWg2fwU70eVHlyzmT1Z36NsbwlDZ7ufY58e7GZmhQeXlyRtfgK59UW0061hAhpJ0lV8cKXP7YAwQLMRcqiFgYKD6wn40bBrb4l/PS4BstOLUQI/vin99xCTDqeJDpymqCtnaB0Qik7NSNIUZdoIStLmJd3t8tVsEFPhlWuNfbpOvzDKzM/v0Wi29U1ve+vVly4qNMH9bT6hpg3APreigyunGScNXHw0lzR8NFfh7pHu4p07nYlOORMBfipakt6V69//AsREs3kN5L6nU3UPjRaibq5x1zHLhb1099w4jKgrh9MtSU3Kziqe95iTpjE9mk+TOL9Bz8p7AMbE2a5Rpt1egJ549Xad9oLSRYUk0WgJd7s8AHgNN2jtqqhIGQx2OtwttryUlJlqbQuxm2s0ym3hxz1UFO+ldJ32YhR5znU122omuc3rZkEljwF/MKdl/uE6W4JSnnOlBzD/lJyac+keR9vbv4Hm+BOA80mYuP5wC73ZVfyk4qu5Nv/NPTfvUW0L+9PsRdSFW0KfLtxsP/3jbIG+9j36fKLMNb4IsUrSXNjBLcRkx3fpIAydHW4JSlWSSvcKwheO3QlpqSj+s6GRH24U/xl+hTpEvk/OPfN7TKaN2QROE33d0CBzUy7219yZPfdXGLiabX1XoJE5GIzJnJbQJ9tbPwFnW3nPd0PDOrNjD5kWQvzeynWP1bXvalgNq+H/YPgPqxObe/0O8SsAAAAASUVORK5CYII=","14":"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","15":"iVBORw0KGgoAAAANSUhEUgAAAf8AAAH/AQAAAABxiukTAAAHIklEQVR42u1dQZKrSg5MUY4oR8wC3wDfBM9J5iiFTzZwE7gB7CAGyFlIBX4//u5vaiE2jnZ3a1EKlaTMlBDiHz2s8A8fN+AG3IAbcANuoCwDIDkDACJHJCDOTZ9OoB7bTkiyh+xA0wOIM5AQ1po9AKAhTz/EYtzYkNzjjLYTdSrVf2fg3LAj15rsuEeyT2fg3PTJ/s/dWJCBQSqgZp9ObA1JHM/l3XbV8cQkHaWeRFgByxsI2xMARJ5+iIUa+PIBYBCJKzAQYQVaIiwvtAJsrykJH1sz+iEWa2ARoexxnhLP4wngi0NeGLpw58bmSwRObz/EEg20PIF6xBfmv7BiSt2JSPY4ETl80qFhyO1ZjwC5+iGWZWASkQeWtk8VsLRfhu2J5suwY3kD1fFc2m8X9ji9AU2RXxF5+SGWVKn+PNpwgCTHlhaNwrUmKVaw6k/2eKVaUMPRJ9mjtYg1e8ge54YddwCw3+UP7pGXU92NRfWNHcJak13u9MMKtN0ZVjTshOQIaPqEdZHaU7obyzFQD9LhqOfpA0bOUyKOmuPAsD3r4YPjsb2aHmGPU9snecRJPqgOz42l5cYLsNHvMhh3Qu/WDO2sQJtzIwC/VAurVBOrQ5oxN/wi5PQeGPbthYE45IWWfGjfeNTTexDRKtYPsShoPEdjWOux5Wnwd7hqU82NsKBUoNWh8bJy44gk2xPTB+dRz81Xwo7l3VJ2LPKB9pQIVsU+4jx9UB317IdYVjS2RCDJDoEzWnKPc0NaiiTX+mofc2x6NBZX4oyAElU8lW/kjh9qin/tG2fYvetuLKxvtFA7ETm2neyRliLHNgelMstXwbo7bVwgGKcxBrtGFb4xokp2oLliE1oMid27fogFVarpzNQi56ZHpj20UrUW0fKmla8nPBoLq1RJwVFzBIDtBUDIWXGbGQOBOE8issmr+QoQp/dA2VGPfohFlTgtfzKeIjVAeydM1DemamHoWpwC3dhZGarf/fAdmhvj3FwCOdEs6iVOiSXO+QencWZJgLGP69U+sssgrGOqJZY4yhCrx2gkpEXcn+1jlkJ6NBaI4lg3j7Ci6ZOo0OZCcUiLxluEQ6eNC0RxtGG0+jMZQg67Yi8X1+yTehpAdBFHcZUqghasO2Dif+UUb4axs9r0p3x1NxZloOkBJfP5iPOUREVwX9kzwzhn2nHolG+k7H6IJaI41DkbWqVjdetNNCa5aH+F5jwaS+MbW6kOeaHtuIm8kURqjkDYnssbCNo3Up6LfCB7nCfpKhOP+yGWFI2iiQ+BHAHZo7FXZA8qX2wf2loaQenRWFbDYcpU4xtteNHgm5++f0TiHuemz353N5aE4nQKhidTn2rD0QHxd0xVI/WKRu8byzHwAIDpP/+mAA1QQQCBbP9a8f3I/x4C4DxQjwMIoOn/W4U4v+xP/BALa/8Nt7Ghcev7jUQ+L6IRaLVh7JPrVEsUcah6gzYRbiky5z9c1EbTpwzG7Y7ilKhTVb2G+kj2qAkz8x1X+2jNZMvTK9XyDCQcTyhEQ/ZgXBcR6pcM+69O1brIyg+xxE0cyiJm+BtxhiXFn55yVfT8Us15NBbWN3baDRo1pR67iCogiwCoXYgh5M43ljZRlYQrGuOEYbtvQAVzcm68fXuPILsbi9tSRXZXxClD9UP0Z09b+UOvVFGewLFDWF6TEGFdsnpx6Bh/7laxSvV4YJEPqrD4mGpZBqYPcNRTSzlEGp0BmNEy7Ju0qhPHcNGOFsWPOL39EEuDxjVF6mBjMi3cnwJxubYEAIBjqgXON+I8RCRJhTjJ5ysPHSW2LXF75PABH6iHD2xoTjafbyyv4TgDqdP+uo8TeXhDdToz2u6K21WBVo/GAlc4/LFIVZ2ar1GrVFW12v1oIL1vLG++kdeY6h/rcZq/m+GwzavuxuJEHKqQUmg8WcK0MblreOOH6IDPcJS4bMykNbLbduq1HrM37f685arrvazK3VhWpSqbiHyunalHfcM330unah/P5d2yOp6+F6c4ME7J4JQHbILxHdfw1Ih0R+M9++jRWFqlCmQwvKUNaNhaTqP9bVpOE2byGY4SK9W8JdUk/SHXrbzZR93dkKfFffa/QElVkqw+zU3hr1Pxy3DYIy7+L3O78c9gquQtcfHOjTffaLSx941lGVhERORZj63IA/UgHR9Aw852jZsWRy5Jjqp2fJ9qkW/FyVocVa2aJOfOjabsSDlFeqWKIt+Ks0jqqK+8ob7yRvZN5POVfXs1/TdzGgAmET58n2pxKI7NUCX7KSurMlD+K7A6EU3Y6tFYohuNjLLBHI7Xeo5bhGMNB2CDVe5GFPhWnIEVttckPOS5tD2qsLymTzoekUPSZTn4qlz1elWVH2J5b8UBpZ7erQQuL+B7HvXU9qiO5/IeWIXlhYFUFwffNV6QAfFXVLsBN+AG3IAbcAN/PP8H1vK9wnCiFkcAAAAASUVORK5CYII=","16":"iVBORw0KGgoAAAANSUhEUgAAAOcAAADnAQAAAADNj3yNAAABbElEQVR42u2YMW7sMAxEH9cLKJ32Btqb+N9Mzs20N1FuYHcO4NX8wvYmCJDf/IqG2QjQVATJGQ5N/B668K840RM90X1WpBGAMKaSbQljKgAkqbnNN0lagN50Bch7mn4r+LALxEqmmwHM3o7Qk9Od9/a0VA8zZfHxB1uY7kfIqFcDUuHSSRWk2XdGH2Z2Zbo/xPNtuvNuZjfP7L3FSC8txK+f5laPUqFBlLTqUW7d7FaP1hoVWjdHFeg0Jkmao1xnJDWCaq/WaUwlm/eu259eDWLt1QjO50jSEkbIEFTBFt97XayPQWGOtTf4vAF0fvc6JKn2Q4OogpYglWwribvuOtvHaSZpsPXTNXtv0tq2dnPsj37sDJu02hJc12j3sJvVSyV75rrv7J1KNq01OsBeZ0tYxymMG3u7vjO8PCwXPm+pZJ5+3cR39CMPugatVjZW/x42VnLrptuLJw5xr4MgafCsR3Ze8k/0RP8b/QsWJFVFG3n+GgAAAABJRU5ErkJggg==","17":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACz0lEQVR42u2aMZLcIBBFfw+qQhm6AXMDHwH5ZKCTGd1EuoEIXCWVGb4DmN11tpkDRDJTMx11fbr7P1qIb539gW+eO/AOvAPvwO8FJhERGbHPeLzG9msSCY+XiIg8Os+jJZkBuwQASWZQRgAo0CTZvczWqhAs1MkygvmyjG8R3bfwfeQyu8yL6DM9sZS79nydbTwLrgnwcplj9+EuzSB5WJJZHzZCMswGX6APuCBZk6SQ3DpWzy4iAwB4QO8uQmXALgQuEZHO1fN5QlEnLAno49//OlZPemKhjElmqKy5zmAG4CjDNd21h5ujkFUvpyGD8DQbPDNgu649IHnAhXqdPBSPlhBGoFXoztNjI1CLTlFVNjzNBkjWB+A7rz2AC+VluM6LyvqwFA56f7rwGmDI7j0XViomcRGvAUmEKsMweuCasIbex0I4VmcamGE2AOo0jF54wkZ0f7mwQJ3YZ9Q2D2Z9VMf+Tl3XQCOivEazwT8UyehRsQ8HmLVr3vNu7MLzA/tECE8AKOo0jOh+7oGXrA+40AZBZl0tBg+g+/RYhqJIRtQPzwzD5t9dYN/pqQn55KaOBZobPJukOk/PhncPh6rG/aNlmc3xVk9zn6FZ9eZTb6DxHgulJgTqBFwo0IeNvmmp+8vlKI1dNHyaNbfWslzvQINbAz114LEkagOTrA/L0DlrTi5CZEwy+5cYriIFSOKlqGRXYfe0EB6K3Fwo6jSs6qm8pyqr+9IM6FaFD9SBxzJUP9YzDhsAGAIE0o8NorLh+uvx55ogkII0+Z/d8x6gqedzOjwsQzVivT/kNKuengBlNOvseYmtVAx908IvGxr19RjpCTzUmZ4rKTLB9fxKOnx+TRNQ1O8RWMqQCUTiGm28NzSA5j7xGg0ZJF/yXuxpMd1vaHBzAV8AmAul3jjeGxoyILkI5muyZGPN9ZW0Z9Ys99r3HXgH3oH/IfAvthaTC+hh0eAAAAAASUVORK5CYII=","18":"iVBORw0KGgoAAAANSUhEUgAAAY8AAAGPAQAAAACM4WFKAAAEZElEQVR42u2cMZKrSBBEXwlFIA/dAN0E3YzWzdBN4AbgoQhErlGN5q+3Xz3GGoVDaDTl5FRkZ2Vlj4m/fHTir58oiZIoiZIo+a8li5mZXYCHzq8rwPvCdIe3XXkmnVluTzMzuwVi35a0kjYWs2Svy3LjASw3OFWa7M7pbVfoJc2B2PclTztBo6E/VZp5JqtX2kd6n6EdMK0A3uyB2N+XIGluB2yrNYJttaS0U8/tgDYaDezV2mjooZ5baQ+QC0qWW5f2amW6A6/rdAfqGXrb6jkQKy7ptEMzPhPvy9INnKilobd6udKZnCfkrBGIfVcymdmZpRv6E8BTtrHcwF7NdHuq2lhuPMzsGoh9y8mfZ2CHRhLeyTgZ21bP7eeXgpO/Pfh622qNXaKSszAAprX5+RPkTwHylyArSWszkoUEtgGdqFy7bTRjlwLkkpJmBN7N3A7Y68LU+zHIQ69LlnC0D/FuYhgp0snS2oydXCfLXCDLW1hbPeNUEjr564PPp5AZ+r3yT9JMp3+9ElXQRQnIXcrGhDbAZ5J2gGqlVcozyR6dXEoXxzxNI4e1HXqT5lYHh4SEK9TJKTe0OeRZZGTvwrb688MAuYCTXU/0mXehPsi4Vcro5oYOkL/s5CzTlPJMslea6ZI2PtQ8YBvRyYVWJ7RDn00gyedprY2UtLldFCAXTnxZOmgDnDXGTlkg288r1MXXINNpp9ZID3kYqefPd2mvpLETRCeXjdWV1uXGQ9vrytPe9XKlS2bWjnDidXULIxArknDgZxy+cMrfbflVz/gYGHRRsEiVSfPUpx2gS4ef/EGeVlIsUssOvh8WXpvRt3q+pm7cSCZbzsHJRQaRe/c7rpOpJc8CtHnik8KFK9XJmRm0QauUyXg/1k8QnEz5tppK89QrM/SpWhspnagn681Hbt7nQKxAwj3v2OvSjDysXpsRPP12NDSVZjpVL2vHQOz7YSSZKzn3LpSVHNUK3XEohgtXNow8JTOzO29v4R2WG31u7/f5dXXaXm6BWJm6+NjK9Ka1Gbtkh5/MZ58anVygLg7tlrOFlaQByWGtXIAEyGWd3JtW3Iz7Y+Pnyz2opJHe5V2AXKyTTdLY5dCWO56wH30dOrnMIPJO9hXTkDlZn9wFTV6XBMjf3xm597wvTGbverlO94fOAA+rNd3gVGkGQieX5i5MmXfruVXOHeYpJGVqDp1cCLJvRjrlBJHvScg+UU4GBCeX6uQjfuHrvN2vhzhDs/vGLyRc2VhN74ebDnWRVyKffPIMxCL1F5L2c+sxrSPc+QlcZCOZKmJaRZ1MXjjlvv7ziplyxqUP0750/aRsv+Wm/Tnxxk8wOTj5Fy5LZt6VO0PA0bv5RmrkLn7jRqqGnEFOHtPy+76dPE+U9uBkfuFGKpx4tc87dq6nW1ZyD9OrmW70p/CTf4GTJSlHkX8OvrGT34WKOyP8xo1Us2RnfOF0cPLUDQ/VmtuH7BU3Ur8rsfhHT1ESJVESJf+bkn8ACJWxz6Ni5BAAAAAASUVORK5CYII=","19":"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","20":"iVBORw0KGgoAAAANSUhEUgAAAXMAAAFzAQAAAADkwdQ/AAADuUlEQVR42u1cQbKrOAxsxakiO3IDcoM5gpmT2TnK3ARuAjeAHakCehayyfursd9ySt68R9Cqqy21WkqEqDnzDXXH4i3e4i3+/xy/iojIA3MPijwxCu8feY0RhzznHrdDRERuhmfBIbl0JPdmAYLsAHwEGk4+nmgW+Mi9IUkhORmeJfGj3IB28nLcmwXA6dYnEG5u7ThAKRztvtfHO27oBv1/jDgemPs/YgzPkvs+QPZmASA7AAQAgOfpfrwLdt/r8ic5hFMTp+iHcOTkafmzMn4WkTvWF+B2rP5NHA9gjPJ5rP4db/iIiNh9L+Tn90Q4LgCETIV9gY8/AoyfZfkziN534aZ6CejI022Ap97+aHhW5M8EJHe0E3AC7eSj7M0CT2hZMjwLzl3zJ+RolyfAO9aX/xtuX//6p+fx6QhQq73lz9L8OSGcjkvHKNxUh26ql7aWmgsm00vl8d0AHI927HHcgW4AP+3SDW+3N/PLx9Otz45W38v56XP9httakrKj5aA0VXVv+bO6P7pE0YBcgbQecUc7edPzxXgCSPX9dBsAqFCKGUjrj6r5eaJZugFwJC9ipiJFbsbPuv4o5v4oGZ9uaycf4TZ0A6imqOXPmvu+A90Q4DZtjMgJ4N5kftp9r4oPykg586cf8QNu+HRjD96bWfq36aXieC8ij1V6uM8Ds6iRHOLpOL8Qboc8u7f1RxXzjijkgpEnGk7JXwJE1b0+GT+r/JC9yYozOfId0yAu5neWP0vrUXbktX9PDp2qp+l6snpUrJcGpIlRBlL9Tyq6PztTw7PsviNbx1sexH1tJuvfq/26K2OSCxDgtpYDqLaIpDRqeBbzM6rViWR1IvvzaDmE71DJ8Czvj5pkK5MDTre1ZBTqH+Wu4VmOZ240ofpT50dUYobkhhqeFX5I8pfU+vhWIE2jegzPmnmx2vSZpo6c8vydAMwPqdOfQfcVAeSO6BLymj9tf6mqPyLc1k4IJ9BmPxlpu8H05y/2bRIHT5euPRdoWeIfsyXDs1TPc4Ou3SzdEFTIB9nRTj7mtUXDs1zPq8Zktum/+59236vj2wnhGmzy63++b/g8gXdyQ83/rOiPtLBfG3XqeKbvI2TuGj9L921I7sDcv4FrMWQO1O1vfeqNn9X781579Gv/U/t3y5+/37dBWmtAs8Az1fe0W294VvKzG5Csj6SQsomXV24Nz9J5MZOjdDTb+vr5fn0BlAcwRsufdfV9ufa9g1yOkn4fIbmhxs//PGK/J2DxFm/xFv+r+H8B398NAXj05TkAAAAASUVORK5CYII=","21":"iVBORw0KGgoAAAANSUhEUgAAAR8AAAEfAQAAAABQLP/gAAACRklEQVR42u2azZGcMBCFv0ZTJW5sBiIDh8BmJk0ojsSQCZMB3DRVgucDml3f7KtLowsF9Kml7vfTMvHXpY5/WO+gd9A76H8OQtIGgN8gWvEbIOVBMwBBOhvIU5BUIMz302WYxNED8ZWeFo7KYh0MK8gs6G6d0waY9W1Vyz5OqXN62Gc8D7OxwYYxrEQ97SPIwGttKwWTTuDxiby0WOpgH0HKjSFCmKOVPx6NIAL6WhuTVLxWoor//t4CKO7jYjILmul42gjmMyxJt6eNTRSC1inhMhBPfH0bNHM2Q432Ec6jH1buncv7uMie/T5C53IjiDBoBqctKHH01/b7jSmd+FbY4eOT7jAbF0m7WUzAsHxSKWMboBhNeVhBBZiSFb8FJSkPbSACTMbR79McqzjQDVgSTRQCkrYwR12nAJcJc6wE+cQ3wAsqKKpuuAq1HWol0kQKblUs4/Iefv6ySzF05WYALu8/1lbaYd13Ux7WSRUNrTC0UQgbk6RMmMFJ65RU1VITiFBTkC5hlFT8BvF0kpRO/NaIdwiYz3vVR2G+u/K0cRGuFb9AUrICYf7qDC4P65RUmnGQH6bD52ElVs3sin+MIN+MaxSUrFxywL06wwaYcmOuUZhj1Qi4TJBwUiuIAJUd2tUZzosnWzPG2fc0CQ77eP2akqzfx8amSfEEWNQdPQ8zK42NUnaLVl8vZpzOdibLYcaK35jqlZNLIs60YaJXUHwNEKp59BqlOG2hKUQIetkGuDxIstKCX2Dv61bvoHfQOwj4DWHC+RZsTOg/AAAAAElFTkSuQmCC","22":"iVBORw0KGgoAAAANSUhEUgAAAY8AAAGPAQAAAACM4WFKAAAEb0lEQVR42u1cMZKrOhDsQa6SM/kGcBN8M8k3g5vADSCDKqz+wUjeF75nbfCDIdn14kkaVU9PT7NC/OPFDv98WYmVWImVWMnfluwiInLH+kSH87E+gbc81id4AzALb9iHWUREBkPs25Ke5IV9wOt9wz5OkFu9uUukO+UBRJKbIfZ9ySwdEBYA77BhTnBch/qVV3YHAIjcDbHmkn6KcPtjjZLfd/Qv4Sn9MlNu+gAMsS9LQHLrJ8jlNwBw3PoJudy7EFiuKQJ+68lsIH9XMjIDYUHkdT7WmDp4cgL9Acyp8AR5GGLfl6wioh2ve4etf1Eu7AOiO8M6APrpJSIPQ+xbuqjXAsgFYKRcnpxi+fEnaxhdfM/JUS7PZaQUPK/PPYxJFF3hEQzkBk4W+gP9K/GGXZ7oAPTTR7S95bE+X3iH1YaRlpPMS2GtpHCEZUzZHYFMGQicohhdNIFMwh3AmHSqi3IhcIpwR2CRd2MS/aaB/F3j+4OMVabJ5beeLJzMy29F5dlJblAXKbsjLGNSIZGynutyvOXSic8ZXTTQhf4WOFU9Afitn3Tim5BdfQ4wumigi1R0Mi/PBcjuCAtidkfgVBmaJuGaQFZ0yQT4DYiA54LqVsBx65nk8kYXLSBH4QEgZiiQhRn0QEOVXOmGBvLXLhyAsIwEPJeRhRk+1Kx20QXj5K9LgsIKAMID/SvJDVifL15nvwD0+wNAB2+bkQYJNyGjehdQJ+PjLpNlCjE/uU3CjYk8AifAHeiZihlXOh6qyDCQm8bq9PnsNyDqZiTKZ8gGUB6AgdyiLnQmcQeKhONnGKEeYfMufsFP3noyO1JFxtZPivyo6E4R5l20GkQ/zU0tIXJCaYOFJ2wYaWx8BGrGJSxj+nDyEYpAViqxk9xiEEX13QhX579AMuuC5MfQsMbXqC7Uu1Ag4Q70UzE3k6iHZH5yq7qA41ayFb3uTJeqNVCURza6aDzJOn7UdV7Z+FU/WSNcQqOLlpK5EkTnjn0YU+eOMMcEYB8Ad/ltfeJ9M8QaDKL5ibcEDbd4zpJ48+ugemKOzG5/9BPktFRn4/rJHehrqDBROVkuoDTFpaywjS4aQuBy3sOCV8b5wKxvRI0pq7nJC/s4IZfQsiH2rQunE18qkpg/U0jpf8tIM4haA4cZvtgUVdAV76Jnqs/BrM7GiU9Hvc+miT/RoQq56eTW9VPKb5FxQofzAUTKHeuzOEOS9Y9yeePktkhAMYv10LIytO7/6p7EOLmNLljy3gp5fWeERyBTGbmNk5voQp2hfQB4Ox/a48gJ3fu+yxNF5QFnvxhiTVk4Tw0V1hxnX/NZ6hpZPrk9n6wxLX6CtB+RoVFP3YxYuOVX3uOTErjXXUhh4cLJtuP7BZBZs/UsKYxY88k/+RcDubFkH8YE+HUA5OY3jJLht/5F7YbstDcaYmh5I3WWpC+mIr9FhuIT4ZWBfZjFEMPvvJEq1/lYn+jcERage9/DHOkuhAVRTnsj9bsSsX/0ZCVWYiVW8r8p+Q+in4gUk1V/OAAAAABJRU5ErkJggg==","23":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACp0lEQVR42u2aMZLkKhBEX7UmQu2pbyDdhL4Z9MkW3UQyvyd5mvhqcg3Q7Kw33hqAQ4AqZGQUWVkJJn401hs/HC2wBbbAFvizwN3MzO77xEtmNvG6AcyBt5mZ3eqFB0nbKOnsJSnBoIh0MCpY3jRJS81pNucMmY1O64SXDRtzSLCbhXYKAfYJDwyzDzdgffpb456/Vi/e9mAOdgLOUvXwfOOeDRdM2nCSpMWpcQ+SNgD6bYzezr8nACqHp4xtjKROkkSnDRf+fKs6e0Yps02wUtF1MEafAFzth0uLC+S0SZ2kSKLfcKI7Bimodt2D1+d9n3h15+djfQKf4wI6+41ZtVcuXEjdMUgCGCPAIIUEw+JC7dyDk50wRg/9NhaUpIJS9ZUrYjoGRZ86baNC+fZdBVVd2IPOXotTnkrlwnQ03VOyR1shnQX/JZcPxuhb5SK97+CCctokYH0CDPPzVXHl+iA35+pPllm3/4f/piVad+4TobmFV+XKdlgoK2BQ9Drz1A4X3f5YTbL7oEjqDuAFsHqr3u+Zg9k9Lz+zu5ztjQ8YX001u9JseZ1ZJ58MC+QGtXq/Z5QKIDp7KZJVczYN8Q2ecOme0np1Bzipet1zGRqJvojnb2ClTlpKSOV2mKQFD70Us5MBCYbmFkrRZ+9CdMewcNlhmYl8g4dCM9nXgGwaXnWser8npOyDpU4b+MLXAM3Q+LqpULDcRlyNe96svKkoLzRYTYl+NW/SAS7wvn/9rOKm4pKFztTvD2ZlXF50R8as9p7LbrBPc+hOBkWg35gls0d7glDGsODfH/06Obt1B+N1U9GeP0Xs7HUJnvyORdIlEuul5o9SvHnDGH+ZQPOvdOs35qcl9ocL1RsaZLYB0zH86cCyaVjzTYW1Z98tsAW2wH8Q+BvscrXTkpdsmAAAAABJRU5ErkJggg==","24":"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","25":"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","26":"iVBORw0KGgoAAAANSUhEUgAAAR8AAAEfAQAAAABQLP/gAAACJElEQVR42u2aTY7jIBCFvwotuXfMDchNnJvh3My5iX0DsqMlhzcLcPfsZrajChvLUBsj6v1hE38duvAP4130LnoX/c9FSCoATNKa7ZhKWmmhRq0AJKk52IIk6ZikFamSJJNKWvNYax6OysMu8LRbvrxiAWSfANYfjrolyVqo8XHDjq+0eQSM3SQzuz5MU/WGmbMawLxcgrTNakwFkKovRijpZISTGPwwwhgFsM4BQPxZcEGK69AFwKRtXuyAc9IFKcZHXlp4mmUReveHGjdo8Ly6gMPnFezrM27c28vs+tDrYyr7LYfBjT7UIaFGaWmhkrS0TgwwleQJC0pasw5glo6pMC8EL3CobR7Yv5i6P+o2qfmxSZDtmArkPpetT7bOjU5OwRAEUo1aM0zaoLkgxVMdju6XatzmxfqbuTDL/RSQW6gwq/cDAxJ8YMFluGRenx0Hn6nbpP0K4SBubmySqQsCiNIC/dtdwOE4BcvLYgEuobLf+NEFxY1Zzp0YFnV/NIihBTlSh3YQe4Is9fgUslS9NAJA0H6F1wfPK/eX2a8k8xGfDpu06CBuZEnl9AjfAYqj1CitDAAcIGCHG6cIZ2p0iqFQSWu2w4tHGLdJf8YGfSf8BGfjNon9doep7KYgld2MUB0EZz+k2GPzcOYF3TH4uVYdW6Clx6f5GxncmOVxs7zNy6CCYQ5wlRf07BDrOtkOYF5a8KAO7f271bvoXfQuAn4DcxpCo8gHWc4AAAAASUVORK5CYII=","27":"iVBORw0KGgoAAAANSUhEUgAAATsAAAE7AQAAAACKpxtqAAACsElEQVR42u2aMZKzOhCEv0FbhTPtDbQ3kW8m+WZwE3wDyHAVpl8gsb/DzV4gKaGAiaaa7ulmTPzpPAf+eHphL+yFvfBvhZuZmd2Ah8y+mbPZbbM7w9vMzIZ224OkNUg6RmlCkhbKJWY7RkkySUvL7ZmwY1yJsgPCBIy/D0kNt+ezMEwPGNdnyjrgeU9n557P2ebOe9y+w8TgtrDEPPT2ABB1AsxyBzCLt1+ZDfBSbr09TzP7KqTz9mt5scUpwcvMrPH2eEnSDqBxC0vMuN0vcDpJKshqW7lg1AJV32FcAR0ASa0Lu7K0+yVm007QdUy7v6aglrnnzvD2a3jobV6zZft62c9s+gKqgLWLHkk63U6YUvnU0gleEzrGNTQ9NV/K5V5+rbfPlO1gs3vSFxR9b95zFeU6CycDfiGZdl/R1TA1a4GzKpd2iMJpBewAYm7dkhJl2gkTRasSQFA+y6Wjh+o+7YAgna7kGgeEKVnr7YmSdoLy6Sp6qmS1PvdUYc816FH5xk4nLTFLu5c691TjcGlVxmkNytDTQkmaKs0URS8p6hJVZD41T80xf8w9Qdm0+yUW2MQ+98D5m2t4TcmOUQucbm987rnSwsFpfd4fA+NKtNNt32GC961+cU2bistGRNmV9wCks/6waH5qvrjHiqkowi7c7jX1OEzS8YGe9Pu2o6eGqdWElmYVoq7ZYe7okeqk47QSa7yRPsWt7bSwGveLqF1louthy8JeNzT8wgNe30RBoaD3jfBoeUNjKNGOdLD91Gezne8bFUTPpOZ/Is8FIbPM/Bok3L5ZMpl9h0fuKwjlRDt5hWXO7nUjTKlY0sfZ21NApMHt2w+PE/x8x7T7+Z76dljZDlP+t5PhpWzN/+f657nG6i38AnZQVxDqrNhqe6yvfffCXtgL/4fC/wA1haky623MbgAAAABJRU5ErkJggg==","28":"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","29":"iVBORw0KGgoAAAANSUhEUgAAAR8AAAEfAQAAAABQLP/gAAACGklEQVR42u2aMa7bMBBE35oB6E65AX0T5mbiv5n+Tegb0J0C0JwUlIyfKmmTNRsBwjYazc7OjmTij0cX/uK8i95F76J/uQhJDYAobav12NIGsGgDIEnDAU5JUof7aiM8Us0axPuN9YTHA1U+7QKP/FF4Xrlbsf4zVTC7OuuW+w8IO/C6uBOMpHJ5Xh9ZJlvuN18QZA0A1kFUhaBHqiDtXiC4m9k34LNc4HH7FM/lfuPDzL77GIrHaUllBLUkEfTlDAe+IG3TF0gjqJFlHb7cdMCCmssIkjbGVEWAtDHcQNCSinpsZB3vnaAGq3UP7vBkgaRGPhtBPapmAYuXRmA9OsB6VAXCFIiwe4HgC/W1L1KZIlBMu5tGYFWPLUnAUmHAMqnhiAXSDlkj7CSJaRJHcOMLYLU+R8H0yVMcC8SW3EBwOKRBlA4d9OQLNEOSlqQJwQpRNRfrXligOkdBZVUHclFnkYofXzCzQ5aapcMPzkYgeBmKLc1NkVxOr9gB8NMILW2cDz2RsH7mKIufZXnaQkkvX6BtNU95wXoon/UovTjBDFCGo9RoOx769ESOtACYlngdczck7KTj25KfidBjSyrSvtQjOJOjvKClDZup0SDOnXlSw01ecEIwtUDaGGFfapYPCH4rysV+Xh83CB3Sh43n0px8XJ9aIOlIz1dmhIinvACIr6G4oc5Sz23pf4fA3r9bvYveRe8i4BfmxWWjyyiIUgAAAABJRU5ErkJggg==","30":"iVBORw0KGgoAAAANSUhEUgAAAY8AAAGPAQAAAACM4WFKAAAENUlEQVR42u1cMZKjSBDMGhQBXo+3Zusn6F7WzcsO/QR+gDwUAZ1rVIEmztpVyzijcEYMKiejIjsrK5EQf3nxC399eYmXeImXeMmfljxERKTDLJnSYb7ha+8w38AL7M/jehcRkasj9kYJSC6R5NYuAEpDkhnNGqaeaLigp2xAHJN9szjI75Xc5QsIJJvtKVegoJ37QYBnnDCgWQFApHPEPlAy7BKW+QbsHeZbKnuHOJAXhMkR+0jJ4wo0GwKHDDy/gcEeiFKJI/YBTiZHoFmBPoveFeVkoCWdkytLZhG54HFFkmdY4kDt69Q8O8Qhy4bHFYOIfDti73bycU1AQcup59nJa+AIbgivb3knv0kXY1JYUwEQxySbPVsDSVF0Re8c5Pc6eeop5BKZ7a4oNb8Y+pTLDvL7IGcoTxQgcNQWHpPJCvsKvZNrxuorUJr10Y+D3fHSLnOSvV0DR2DXE2/vHj5Wv3/wjcBJxoEjZEMg88nJNmR7J1ccfOhJrmFS+o3M/+Fk6ljtOrmKk2GdrJADAJSTETiioCWpus5BrtDJKtMyGqoZt4apZ2lMa3CJI9B4J1dxctKxOllDF7RLJIF2AZJsLac+l2Z1CVflXZidya3lhERVxmcnG1/DD76aic94N3MDosmKMZ2drFpja50uqia+0qyBzADCdHByPg4+5WRxkKskHKArJkAbWs+/JCrvTLvpMwe5rpOnnjaaGCeLCbpmDZOefw5yDSfbxKf+vD1KL7msw4iri7phRNTxtMPNsD6H7PYQIA5ypZ+8oM/cEKaeQLtEO/FI+4p7F5XeRbZOLkcLH518WBiR7id/wE9+XX0u+sHWT0VnbTeIPrAZMWrmhMPqNLnMTcUzXCdXGUSZG6DDHZR+Ecf0Cm3pFsrH6rphxMYPO9ygPKHoEo0ffB8o6Vn2DpG5oJ2vADfdQm0IHITb8xvnPx2xt0saPuL9NgAI9xu+gDD1GbtGDPfA+w1yccTeK7kcH/YuxBF4CoDMyzZL/w+a9dch4cZ/5XlxxOoWqSokzCAiV8TxcI00GZD84ENV0j5l7GG+AsLH9ywEWg1tmXZ7fsdxKA1n5+Qa76I0a5hUZMQfDvIZENBIgE98NRIu6aSR8QrLTjZrM1tqwE37Wu9CcxfmT2juAqnAvAsuuv9zkOtMe/XdyBXoye1HMi6Zae/R2VpOPgL32tcasc+mLnSFDboLV8nJ5l2cKQwAZhedWyjPJ38gaf9KWuSfURdaQI6uk6sNItUTRz55080IEKaewlWtOfeT699+soh95PHOCM53RhBJB7l2W33s+F5pZSDZjg+Nc/KnQCaZbatngk6dIeDkEJdwn+hkUbWmzJAt42I84Ts+1Jr2Onfsl6f0I8reAXeyXdUgAnAXup9cry6WSNrLksUWTprqhP6CgCeI3i0R/6EnL/ESL/GS/03Jb1rTvTnl1DepAAAAAElFTkSuQmCC","31":"iVBORw0KGgoAAAANSUhEUgAAAY8AAAGPAQAAAACM4WFKAAAEbElEQVR42u1cO47rOBCsNg3IwAb0DaibyDcjfZS9CXUTTbiZFCwgA5LqBU3a87Id8QUbtJPBfCopFKq7q5sjxA8/vODHH4MYxCAGMch/hSwiInIDAJHbIiJyBb4e4FVd+IqlH0VEpDfGzkICyQ1LPyZuAAbK67b0wAVY5AH3kjsQSc7G2HnIKBfAjzGJanfvVgDPA/ATALcWlRtjfwJCLoH5if0GjAn7bRmesl+Va2OsHbL0eFJuSz8m4HUHouPqJ0TZutkYa4YMPADPDNmArwfc1pEZx35bJArVJ8jVGDsP+RKRK5Z+5AXdHHJUXeMCIDzpNiw9niJyN8bOQMDvnwTHGQNFlSxblbf//M1hJJ8heQ45ytaRpNTvACAKOQdSlF3h6o3k80rOVdBwqydru6w9dALgyXQ4zsFIblAyt24OJNCROZKrn4ZUxg+qeZBGcoOSp4GH4wxAto6TNhIh43CrZ0YxargVRnKDXUTZOk5DAro5ZP3NkEo1PBxnDIla/4zkc3YBROHqmXEAfhpS0TXcipABt/pJVW4kn7cL4ED1iTJB+6loN+NARzKRZheNJJfWwZHMUIOgenIs7bJ2HkbyaZI1n9D6FzKA2mvMgSRXTyYVtJF8toUj4UjmWBoJbvBTVXL9S9Euz0g+WfiGpDMeiqDJ1TPH0mtwU0+2wtfYwh1VySsCKdtvhU89xJTcqmRuQKAahEYY2tchvJMhna6N5PMp3OHKjEeSah41uyDc6qeB1l00DiNlxqMG8/EAAERu0M2I+rWlcC2QkDXVzBC5IeS6GdHC92THOZC8dl+9MdYQdeoeLx5uhYb2szLPaUifkNmU3DaMkHOoA0cqiSeU8m8th5HcMIykzz4VAMoXzd0SdVstlic3TnzvFK6bdTGtuxD9oVtL12wBUeuOb9ZTLE6oPqGpUd2uliTDSD4F8RPAbgnM4PV1ByAb/DQmt73uX8JyycXtFSZjrKm7gJ8QNa2PfI96c8gaMg86r5iSGya+9yBNTsO37AIlIJq0GhrJDdkFy26J2iDDvSXMbzGoKbmtT65Jm+5JyhZKVMlw5TLA+uTzkGWgYL/h61FCCwDdjCEd6FTlr7vK28bqph2f1POLFSHHsp8uOz5uSrldELX1yTrjDTpPk1XC70FFAw2zi8bC94mVoRKeUN4xxI8nW+FrO9NCx2mgHlxQr9/qCrteIVp20ejJ/G3hJPUdw7c+Wfs6I7nhTKsOHG5Vawbq7VYdVGA7vqbsgkxw6zKQ2D2Z67Es9tvSj0K5lTzZGGvc8XUk04FqEHM5nX27RrQ8uTVPLnYBdJyGVApfzZPr0tpIbuuT61s999ldI8KVg4tutjOtPwPxZJLXrayf9AjuJf0oZWuyd9o8G2MNkEUegFvugeniVmCQA/DjIwJYJJbnfMbYzyHXskHFDj/143H9108A9yv6v9Un8oP7FcAT+1//GGOtL1IHffYLxOLCl13uGBK71fNJuMVepJ6CiP2jJ4MYxCAG+d9AfgHFeaEMasq5jAAAAABJRU5ErkJggg==","32":"iVBORw0KGgoAAAANSUhEUgAAAY8AAAGPAQAAAACM4WFKAAAEZklEQVR42u1csZLrNgxcmM7IHd2lpP+E/jPK+bHIfyL/gVS8GXmepE0BSHfpcqKLFFBzc+dDs8IsF4ulhfjhwxN+/HiJl3iJl3jJf6NYcgAANOwzOSOyKzIjsoPMADLXwCF1AIBErg7yIZATybkZdsjLGqZItuQUScoMpK7YfzrIB0uecoL2rlzsg1HuBUt83Z7t0kwA9s8csZqS170A7ysALJfYP1ue36kHwozYO2IfKRlvWUiSHU7AeMMjKIcs52ZwxKpLMlcg9ign7eQVDdmBzTTessj7ouw9OWLHS14icsaYHy2W+LoBYcZ4Q5H3BXjS+lpEro7YUXWxPT2wAkhsOWsnz82A3CKoANHH1cVBCdcVmRuSLcIUexSZAaAIJyS2hq6ooHOQD9LF/bE00yhCzs2QKCsa9ll4Bl53yPl9xVOwuISroYtOeaKDcGMGbW9EZQ2SrQ8jtZyMoISro95qo4ly8k7Nk4/Vx0HuUVTJtUAzIFNmRJJr2F7A9z86yEfpgnrGGZDqDLUIE5Bb4XYaOshVBhF0/LCmJafYA7snZ5zsdFHFya3oUWeOp3Uyt4MPsdeh0Dv5aMkod6yLpOcdnN/X1GFFwx5QuuApTABwCuo8O2I/fc4AIgEJHK9ZJEyXWw8JvwQZp98XCIDzL+DZyluQegf58DACecsVKCua4XU3MoYpOb6jbUZi74gdXj9l6gRN6IoJgUPqigpkytwMSZdRfvBV6GRtWvUuSJuuVbtl2nuAH3wVnDzm7u9TmEcB1j8wCspfvwE8ieWCW4YAkc8W4defjlgFXbQ28a1ohtSVFerCzdAhuxmAzdfwTj48jIgmA8zc1M1IMVtZ5mZIX/aGg3ykJD6lxXJB6golDq+77fiAMMotcw2TSTjfjFSFW7STi/22t7D6nyor3LuoVReq3Vqbp5WTodtVcAackz/jJ3+zM1W7tbtpr06Gg1zVyZus2GY8HUawhimy25cnwXd8dab918CB1O0pxDApJ2tOzjm5blsNfGlh5FasvW13zUkDh+4nV5r2YYq9ziTJxo9MowuZd5PZQa7pZFNrCJOOeo2Sh/4IZug7yB9IEGVSo8h6/hXrZKhbb4Ofg3xYXRi6tmnSYaRoJ+tyryv0BFG1n0xq4AKWarHLDfoCYp/puYvKg681B9k4GYFkV0xr6J0RjwTUGkRkM+r6CUgUmEG0yBVb0v6xOmJ1nMw9C6e8q1an5gS24KeP1ai8mGMpIcoFeLZhxihFsEjqUU6LXF9F6CHwOquz2My8y4p/XT+jS7hP6WT1kyekDt9WIjpkD4l0kD9zI1WT9lm31bsnt+k6v85QU5Koo96DfMcBeMDuQmk+a0vGyWW8OWJV3kUzbNtqi86i7ObRZny6Tq4FeTPm1XCL/Z5PRrDJu3G6qO7kzTO2fBZg1KzTIH3H94FvCWCvuQtbkGg+GZaFQ25dXXxAXQyJ3KND9sUMysJhiuzsVp+D/PMS8S968hIv8RIv+d+U/AOgdKLGrFBSlwAAAABJRU5ErkJggg==","33":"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","34":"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","35":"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","36":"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"}
+</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), $$=q=>[...document.querySelectorAll(q)];
+const recipes=JSON.parse($('#recipes').textContent), images=JSON.parse($('#qr-images').textContent);
+const names={З:'Завтрак',О:'Обед',У:'Ужин',Д:'Десерт'}, levels=['','Иногда','Дополнить','Баланс'];
+const group=[1,2,9,10,15,16,19];
+const ranges=[[1,2,3,4,5,6,7,8,32,34],[9,10,11,12,13,14,15,16,17,33,18,29,30],[19,20,21,22,23,24,25,26,27,28,31,36],[35]];
+const reserved=[37,38,39,40];
+const num=i=>String(i).padStart(2,'0');
+const meter=i=>'<span class="meter s'+i+'" aria-label="Полезность, '+levels[i]+'"><i aria-hidden="true">'+[1,2,3].map(j=>'<b class="'+(j>i?'off':'')+'"></b>').join('')+'</i>'+levels[i]+'</span>';
+const meals=r=>[...r.meal].map(m=>names[m]).join(' · ');
+const mealNumber=i=>ranges.findIndex(a=>a.includes(i));
+const img=(r,big=false)=>'<img '+(big?'class="bigqr"':'')+' alt="QR '+(r.qr.startsWith('https:')?'со ссылкой на рецепт':'с текстом рецепта')+'" src="data:image/png;base64,'+images[r.id]+'">';
+const tags=r=>(r.batch?'<span class="tag">На 2–3 дня</span>':'')+(group.includes(r.id)?'<span class="tag">Из группы</span>':'');
+const duration=(m)=>m<60?m+' мин':Math.floor(m/60)+' ч'+(m%60?' '+m%60+' мин':'');
+const meta=(r,p=false)=>'<div class="meta"><strong>'+r.active+' мин работы</strong><span>всего '+duration(r.time)+'</span>'+ (p?tags(r).replace('Из группы','ТГ'):tags(r))+'</div>';
+function card(i,p=false){
+ const r=recipes[i-1];
+ if(!r)return '<div class="blank"><div><span class="no">'+i+' &nbsp; Мультиварка</span><span class="line"></span><p>Режим ____________ &nbsp; Время ______</p></div>'+(p?'<div class="qrspace">QR</div>':'')+'</div>';
+ const start=p?'<article class="dish" data-id="'+i+'">':'<button class="dish" data-id="'+i+'" aria-haspopup="dialog">';
+ return start+'<div class="words"><div class="rowTop"><div class="tags"><span class="no">'+num(i)+'</span><span class="meal">'+meals(r)+'</span></div>'+meter(r.score)+'</div><h3>'+r.name+'</h3><div class="desc">'+r.desc+'</div>'+meta(r,p)+'</div><div class="qr'+(r.qr.startsWith('https:')?' web':'')+'">'+img(r)+'<small>'+(r.qr.startsWith('https:')?'Рецепт ↗':'Рецепт в QR')+'</small></div>'+(p?'</article>':'</button>');
+}
+function section(title,ids,note=''){
+ return '<section><div class="sectionHead"><h2>'+title+'</h2><small>'+(note||ids.length)+'</small></div><div class="grid">'+ids.map(i=>card(i)).join('')+'</div></section>';
+}
+const normalize=s=>s.toLowerCase().replaceAll('ё','е').trim();
+let mode='';
+function render(){
+ const q=normalize($('#search').value), opts=$$('.opt[aria-pressed=true]').map(b=>b.dataset.key), rating=Number($('#rating').value);
+ const active=!!(mode||opts.length||q||rating);
+ const visible=recipes.filter(r=>{
+  const hay=normalize([r.name,r.desc,r.ingredients,r.macros,num(r.id)].join(' '));
+  const ok={fast:r.active<=15,batch:r.batch,steam:[30,31,32].includes(r.id),home:group.includes(r.id),mine:!!r.base};
+  return r.meal.includes(mode)&&(!rating||r.score===rating)&&opts.every(o=>ok[o])&&q.split(/\s+/).every(t=>hay.includes(t));
+ });
+ $('#count').textContent='Показано '+visible.length+' из '+recipes.length;
+ $('.pick .reset').hidden=!active;
+ let html='';
+ if(!mode&&opts.includes('mine')&&visible.length){
+  html=section('Мои рецепты',visible.map(r=>r.id));
+ }else if(mode&&visible.length){
+  const found=visible.sort((a,b)=>(mealNumber(a.id)!==Object.keys(names).indexOf(mode))-(mealNumber(b.id)!==Object.keys(names).indexOf(mode))||a.time-b.time);
+  html=section(names[mode],found.map(r=>r.id));
+ }else{
+  ranges.forEach((range,i)=>{const ids=range.filter(k=>visible.some(r=>r.id===k));if(ids.length)html+=section(Object.values(names)[i],ids)});
+ }
+ if(!active)html+=section('Мультиварка',reserved,'Место для 4 рецептов');
+ $('#list').innerHTML=html||'<div class="empty"><p>По этим условиям блюд нет.</p><button class="reset">Сбросить фильтры</button></div>';
+}
+const modal=$('#modal');
+function openDialog(tag,html){
+ $('#overline').textContent=tag;$('#detail').innerHTML=html;modal.showModal();modal.scrollTop=0;
+}
+function portions(r,n){
+ const pieces={
+  'ломтика хлеба':'Хлеб, ломтики','зубчик чеснока':'Чеснок, зубчики','зубчика чеснока':'Чеснок, зубчики',
+  'яйца':'Яйца','яйцо':'Яйца','банан':'Бананы','сладкий перец':'Сладкий перец','сладкого перца':'Сладкий перец',
+  'луковицы':'Лук, головки','луковица':'Лук, головки','крупное яблоко':'Крупные яблоки',
+  'ломтика цельнозернового хлеба':'Цельнозерновой хлеб, ломтики','авокадо':'Авокадо','моркови':'Морковь','морковь':'Морковь',
+  'картофелины':'Картофель','пастеризованных яйца':'Пастеризованные яйца','лимона':'Лимон','крупный огурец':'Крупные огурцы',
+  'красной луковицы':'Красный лук, головки','крупных куриных бедра':'Крупные куриные бёдра','огурец':'Огурцы',
+  'крупные картофелины':'Крупный картофель','солёный огурец':'Солёные огурцы','филе скумбрии':'Филе скумбрии','небольшое яйцо':'Небольшие яйца'
+ };
+ const base=r.base||2;
+ const factor=n/base;
+ const fmt=v=>(Number(v)*factor).toLocaleString('ru-RU',{maximumFractionDigits:2});
+ const list=r.ingredients.split(';').map(s=>{
+  const m=s.match(/^([0-9.]+)(?:–([0-9.]+))? (.*)$/);
+  if(!m)return s;
+  const amount=fmt(m[1])+(m[2]?'–'+fmt(m[2]):'');
+  const unit=m[3];
+  if(unit==='банка фасоли')return 'Фасоль — '+amount+' банк'+(factor===1?'а':'и');
+  if(unit==='небольшая луковица по желанию')return 'Лук, небольшие головки — '+amount+' шт. по желанию';
+  return pieces[unit]?pieces[unit]+' — '+amount+' шт.':amount+' '+unit;
+ });
+ $('#ingredients').innerHTML=list.map(x=>'<li>'+x+'</li>').join('');
+ $$('.portion').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.textContent)===n)));
+ const estimate=r.base?'В вашем рецепте выход не указан. Для расчёта принято '+base+' порц. ':'';
+ const note=n===base?(r.base?'Сейчас показаны исходные количества.':'Количество указано на двоих. Соль и специи добавляйте по вкусу.'):'Пересчитано на '+n+' порц. Время и QR остались исходными.';
+ const fraction=r.id===36&&n!==base?' Варёные яйца можно разделить пополам.':r.id===35&&n!==base?' Для дробного количества яиц перемешайте белок с желтком и отмерьте нужную часть.':'';
+ $('#sizeNote').textContent=estimate+note+fraction;
+}
+function recipe(i){
+ const r=recipes[i-1], web=r.qr.startsWith('https:');
+ let html='<h2 id="modalName">'+r.name+'</h2>'+meta(r,false);
+ html+='<div class="note">'+meter(r.score)+'<p>'+r.why+'</p></div><div class="nutri">'+r.macros.split('|').map((x,j)=>'<div><small>'+['Белки','Жиры','Углеводы','Клетчатка'][j]+'</small>'+x+'</div>').join('')+'</div>';
+ html+='<div class="subhead"><h3>Ингредиенты</h3><div class="part">Порции '+[2,4,6].map(n=>'<button class="portion">'+n+'</button>').join('')+'</div></div><ul id="ingredients" class="ingredients"></ul><div id="sizeNote" class="help" aria-live="polite"></div>';
+ html+='<h3>Как приготовить</h3><ol>'+r.steps.split('|').map(t=>'<li>'+t+'</li>').join('')+'</ol>';
+ if(r.tip)html+='<p class="help">'+r.tip+'</p>';
+ if(i===9)html+='<p class="help">В домашнем сообщении были только ингредиенты. Порядок приготовления предложен для этой памятки.</p>';
+ const safety=[10,11,13,14,17,22,24,30,36].includes(i)?'Птица готова при 74 °C в центре самой толстой части.':[18,20,27,31,33].includes(i)?'Ориентир для рыбы — 63 °C в самой толстой части.':i===9?'Говяжий или свиной фарш прогрейте до 71 °C, фарш из птицы — до 74 °C.':'';
+ if(safety)html+='<p class="help">'+safety+'</p>';
+ if([12,18].includes(i))html+='<p class="help">Готовый рис быстро охладите, уберите в холодильник в течение часа и используйте за сутки. Разогревайте только один раз.</p>';
+ if(r.batch)html+='<p class="help">На 2–3 дня для двоих выберите 4 или 6 порций. Разложите по неглубоким контейнерам и уберите в холодильник при 4 °C или ниже в течение двух часов.</p>';
+ html+='<div class="source">'+img(r,true)+'<div><h3>'+(web?'Вариант на сайте':'Рецепт без интернета')+'</h3>';
+ if(web)html+='<a rel="noopener noreferrer" target="_blank" href="'+r.qr+'">'+new URL(r.qr).hostname.replace(/^www\./,'')+' ↗</a><p>QR ведёт на этот сайт. В памятке своя версия на двоих, поэтому ингредиенты, шаги и время могут отличаться.</p>';
+ else html+='<p>В QR записана краткая инструкция для исходного количества продуктов. Если камера не показывает текст, откройте код сканером QR.</p><p>'+r.qr+'</p>';
+ openDialog('№ '+num(i)+' · '+meals(r),html+'</div></div>');
+ portions(r,r.base||2);$$('.portion').forEach(b=>b.onclick=()=>portions(r,Number(b.textContent)));
+}
+function help(storage){
+ const info='<h2 id="modalName">'+(storage?'Порции и хранение':'Как читать индикатор')+'</h2>';
+ const health='<p>Это ориентир для выбора из нашего меню. Оценка относится к порции по рецепту и не учитывает личные ограничения.</p><div class="note">'+meter(3)+'<p>В блюде есть источник белка, а также заметная порция овощей, фруктов или цельного зерна. Клетчатка и белок помогают замедлить подъём глюкозы после углеводов.</p></div><div class="note">'+meter(2)+'<p>Блюдо можно дополнить овощами или белком, либо стоит обратить внимание на соль, сахар или сливочный соус. Конкретная подсказка есть в рецепте.</p></div><div class="note">'+meter(1)+'<p>Сладкая выпечка, жареный гарнир или паста с беконом и сыром. Выбирайте небольшую порцию.</p></div><p>Время еды — подсказка для планирования. Одно блюдо может подойти и на обед, и на ужин. Шкала придумана для этой памятки. Для индивидуальных медицинских рекомендаций она не подходит.</p>';
+ const prep='<h3>Для двоих и на несколько дней</h3><p>В карточке выберите 2, 4 или 6 порций. Количество продуктов изменится, время останется оценкой для исходного количества продуктов. В разделе «Мои рецепты» выход указан ориентировочно. При первом открытии показаны ваши исходные количества. Крупы и макароны указаны сухими, если не написано иначе. Общее время включает ожидание, работу можно вести параллельно.</p><p>Блюда с пометкой «На 2–3 дня» разложите в неглубокие ёмкости и уберите в холодильник при 4 °C или ниже в течение двух часов, а в жару выше 32 °C — за час. Разогревайте нужную порцию до 74 °C. Готовый рис охладите и уберите за час, используйте за сутки.</p>';
+ const links='<h3>Ориентиры и источники</h3><p class="help"><a href="https://www.who.int/ru/news-room/fact-sheets/detail/healthy-diet">ВОЗ · Здоровое питание</a> · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html">CDC · Состав тарелки</a> · <a href="https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures">Готовность продуктов</a> · <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts">Сроки хранения</a> · <a href="https://www.foodsafety.gov/blog/prevent-illness-c-perfringens">Охлаждение</a> · <a href="https://www.food.gov.uk/print/pdf/node/4286#page=2">Правила для риса</a></p><p class="help">Семь блюд с пометкой «Из группы» адаптированы из домашней переписки. В фильтре «Мои рецепты» собраны четыре блюда, которые вы прислали отдельно. QR открывает страницу рецепта или содержит краткую инструкцию с исходными количествами.</p>';
+ openDialog('Домашнее меню',info+(storage?prep+health:health+prep)+links);
+ $$('#detail a').forEach(a=>{a.rel='noopener noreferrer';a.target='_blank'});
+}
+function printLayout(){
+ const cols=[ranges[0],ranges[1].slice(0,10),[...ranges[1].slice(10),...ranges[2].slice(0,7)],[...ranges[2].slice(7),...ranges[3],...reserved]];
+ $('#layout').innerHTML=[0,1].map(j=>{
+  const grid=cols[2*j].map((id,i)=>card(id,true)+card(cols[2*j+1][i],true)).join('');
+  return '<section class="sheet"><header class="printHead"><strong>Что <em>поесть?</em></strong><div><span class="printK">'+(j?'Обед · Ужин · Десерт · Мультиварка':'Завтрак · Обед')+'</span></div><span>Лист &nbsp; <b>0'+(j+1)+' / 02</b></span></header><div class="printGrid">'+grid+'</div><footer class="printFoot"><div class="printLeg">'+meter(3)+' белок и клетчатка &nbsp; '+meter(2)+' овощами, ягодами или белком &nbsp; '+meter(1)+' небольшая порция</div><p>«Всего» включает ожидание. ТГ — из группы. Стрелка под QR ведёт на сайт. Остальные коды содержат текст рецепта.</p></footer></section>';
+ }).join('');
+}
+let savedY=0;
+function fit(){
+ const width=innerWidth-24;
+ const z=width>=1290?Math.min(1,(width-16)/1588):Math.min(1,width/794);
+ $$('.sheet').forEach(e=>e.style.zoom=String(z));
+}
+function restore(){document.body.classList.remove('spread');window.scrollTo(0,savedY);$('#sheets').focus({preventScroll:true})}
+$('#sheets').onclick=()=>{savedY=scrollY;document.body.classList.add('spread');fit();window.scrollTo(0,0)};
+$('#return').onclick=restore;
+addEventListener('resize',()=>{if(document.body.classList.contains('spread'))fit()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('spread'))restore()});
+$$('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.meal;$$('.mode').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));render()});
+$$('.opt').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));render()});
+$('#rating').onchange=render;$('#search').oninput=render;
+document.addEventListener('click',e=>{
+ const item=e.target.closest('button.dish');
+ if(item)recipe(+item.dataset.id);
+ if(e.target.closest('.reset')){$('#search').value='';$('#rating').value='';$$('.opt').forEach(b=>b.setAttribute('aria-pressed','false'));$('.mode').click()}
+});
+$('.close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+$('#about').onclick=()=>help(false);$('#guide').onclick=()=>help(true);
+$('#keys').innerHTML=[3,2,1].map(meter).join('');
+printLayout();render();
+</script>
+</body></html>
