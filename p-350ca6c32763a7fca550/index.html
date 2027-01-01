@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Дневник поездки</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:#eae8df;color:#142f3c;font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:grid;min-height:100svh;place-items:center;padding:4vw}
+main{width:min(940px,100%);background:#fffcf4;display:grid;grid-template-columns:42% 58%;box-shadow:0 18px 55px #142f3c17;border-radius:18px;overflow:hidden}
+aside{position:relative;min-height:510px}svg{width:100%;height:100%;position:absolute;inset:0}
+form,article{align-self:center;padding:clamp(24px,4vw,56px);min-width:0}
+.meta,dt{font-weight:600;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#52686c}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.035em;line-height:1.06;margin:18px 0}
+h1{font-size:clamp(40px,5vw,58px);outline:none}h2{font-size:30px}
+label{display:block;margin:32px 0 10px;font-size:15px}
+button,input{font:inherit;width:100%;border-radius:8px;color:inherit}
+input{letter-spacing:.48em;padding:12px 0 12px .48em;text-align:center;font:24px/1.35 monospace;border:1px solid #a4ada7;background:#fffef9}
+button{background:#163746;color:white;border:none;padding:15px;cursor:pointer;font-weight:500}
+button:hover{background:#275567}button:disabled{opacity:.65}form button{margin-top:14px}
+:focus-visible{outline:3px solid #bf4933;outline-offset:3px}
+#note{font-size:14px;min-height:21px;margin:12px 0 0;color:#a03224}
+header{display:flex;align-items:center;justify-content:space-between}
+#lock{background:none;color:inherit;font-size:14px;width:auto;padding:7px 12px;border:1px solid #b8c1bc}
+.status{color:#963b29;font-size:16px}.status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px;background:#d45236}
+dl{display:grid;grid-template-columns:92px 1fr;gap:15px 8px;margin:24px 0}
+dt{padding-top:5px;letter-spacing:.09em}dd{margin:0}section,footer{border-top:1px solid #d8dad2}footer{padding-top:17px;font-size:13px;color:#52686c}
+@media(max-width:730px){body{padding:16px}main{max-width:500px;grid-template-columns:100%}aside{min-height:0;height:clamp(132px,24svh,215px)}form,article{padding:26px 22px}dl{grid-template-columns:1fr;gap:4px}dd+dt{margin-top:8px}label{margin-top:22px}h1{margin:14px 0}article{font-size:16px}}
+@media print{body,main{display:block;padding:0;background:white;box-shadow:none}aside,#lock{display:none}}
+</style>
+<main>
+<aside aria-hidden="true">
+<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dadfd5"/><stop offset=".62" stop-color="#ffe8c9"/></linearGradient>
+<pattern id="water" width="66" height="22" patternUnits="userSpaceOnUse"><path d="M-2 4h31m12 11h26M7 15h9" stroke="#fbe6c5" opacity=".42" stroke-width="1.4"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="400" height="600" fill="url(#sky)"/>
+<circle cx="253" cy="258" r="82" fill="#dc5138"/>
+<path d="M-20 231h135l-58 5h112l-210 5m320 40h150v7H312l34-4z" fill="#fff3dd"/>
+<path d="M0 354Q70 324 132 245l26 3q78 94 242 128v60H0" fill="#657e82"/>
+<path d="M91 290l41-45 26 3 45 44-28-14 15 27-36-39-7 9-9-17-35 48 11-26z" fill="#fff6df"/>
+<path d="M0 311l50 18 38 4 63 23 101 24 57-15 40-3 51-23v94H0" fill="#375968"/>
+<path d="M0 347q88-3 180 46l220-7v214H0" fill="#163b4b"/>
+<path d="M0 397h400v203H0z" fill="#658b91"/>
+<path d="M0 397h400v203H0z" fill="url(#water)"/>
+<path d="M214 403h73l-36 3 20 6h-53l33 5-12 6h33l-36 6 24 6h-28l20 7-15 5 37 5-41 2 20 9-31-7 11-7-18-7 17-4-15-6 12-7-30-5 27-10z" fill="#ffdeb2"/>
+<path d="M400 367l-72 22-39 9 111 14M0 425l88 12 41 22L0 472m400-13-70 26-59 7-81 34-73 19L0 528v72h400" fill="#113240"/>
+<g fill="none" stroke="#193643" stroke-width="2" stroke-linecap="round"><path d="M60 206q8-2 14 4 4-8 13-9m3-18q5 0 9 4 1-6 10-8m-71 7q5 1 9 4 3-6 8-6"/></g>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".10"/>
+</svg>
+</aside>
+<form id="gate" autocomplete="off">
+<div class="meta">Личный дневник</div>
+<h1>Наша поездка</h1>
+<label for="pin">Введите шестизначный ПИН-код</label>
+<input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" required aria-describedby="note">
+<button id="open" type="submit">Открыть дневник</button>
+<p id="note" role="status"></p><noscript>Для открытия нужен JavaScript.</noscript>
+</form>
+<article hidden></article>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), form=$('#gate'), pin=$('#pin'), note=$('#note'), report=$('article');
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let revision=0;
+function closeReport(){
+  revision++;report.hidden=true;report.replaceChildren();pin.value='';form.hidden=false;note.textContent='';
+}
+window.addEventListener('pagehide',closeReport);
+form.onsubmit=async event=>{
+  event.preventDefault();
+  if(!crypto.subtle){note.textContent='Откройте страницу по HTTPS в современном браузере.';return}
+  if(!/^[0-9]{6}$/.test(pin.value)){note.textContent='Нужно ввести шесть цифр.';pin.focus();return}
+  const version=++revision;
+  $('#open').disabled=true;note.textContent='Открываем…';
+  try {
+    const raw=new TextEncoder().encode(pin.value);
+    pin.value='';
+    const base=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);
+    raw.fill(0);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes('/dl9zI2yNXx5kIrb6RFFIQ=='),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('H/3nxAEo13VLeSai')},key,bytes('M764GWkRzIMGrhwTXwxvLChZV4Ko1gfGZbFXe6m+NraJgt/Elkp9C4ulyeD2Kwg9X66qJlh6EBR4E8+OaRpolhSxbFByjoGL3a/g6y1xfEXN+sxtTLUowcMbHTkuq37HQUuqqEx0j4COFyN9YnaVegcpSk+IoKvO9BnI6yu4tgVYNf1B7Pb3NIqmMOcuVH2p5pVtaVtk2frOIeR2Ye02Ils6e4KViENd4uh7tlUKrm/4iMBO9UO6Pa6kuZQHtAkRCd69nnHWxresR4AIhAbH6bnOYtAkJ3uYb3NNTvOEQ+e+Oq/uriKsfxHPz6+2ONgSdHulfxJWZ0xyuKxiWTF5pYTtB49Rhir2rBPpPj/XmFthMhx0pXQ9OxS90EkB7N66N1Wm5jKYOJrOyhlszfHxPf/ql1+jpbtpMDtS4GHK3nfPxmWTAYqmpx89qBsM0B9dzuu25JhayzhqGJI+L61YEVKHEkA7AtneuYXw52118iAM88nk/d7+6FYDTXyT4uNXnFqBqzkVNNdyz/+oPasFXoorr6sDC9LqGbOzeNm6uvy0FXq4JWGBIejRAW19ps7diUT0KhfWF8A+Cl+HDuuuguc/oYIpmzkT0xUeVrz5bXqx5BZKFoNzQRC7r9jqx+u/ZYzBzEYgjuFi6nHz2F4kCvlViF83rU56z3WYmhW0nnzQzr1BIaSPa7+nnXw6uiYHHE7XALEOHCQX308ZTxHVcocjE426yDd1uibyZ1uftOHNbvi8aejABCuVRqFBCSqjWYQ+VbsVlT2aWAzA18KkFVvNhk+18rEtgL4AYT0XAJkJ2iExIux78GgNt84RWMt8cwX716YHjhcTS1jr164AWn2H3gQXdu+AgkiJJd9TvKPA1MHeIDtgkXF5ORaaxyvfu1IHPDk5OpibVYOAxZXbGhDI5uFvqlLjXgzKYYhIzCywfqTl/U2lDknNzN9Rsje6/AhVkqtAiCCsVOnfxLU='));
+    if(version!==revision)return;
+    report.innerHTML=new TextDecoder().decode(plain);
+    form.hidden=true;report.hidden=false;note.textContent='';
+    $('#lock').onclick=()=>{closeReport();pin.focus()};
+    $('article h1').focus({preventScroll:true});
+  }catch{
+    if(version===revision){closeReport();note.textContent='Неверный ПИН-код или файл повреждён.';pin.focus()}
+  }finally{$('#open').disabled=false}
+};
+</script>
+</html>
